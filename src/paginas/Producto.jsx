@@ -32,6 +32,14 @@ const MOSTRAR_ENTREGA_Y_PAGO = false
 
 const formatoPrecio = valor => `$${Number(valor).toLocaleString('es-CO', { maximumFractionDigits: 0 })}`
 
+/*
+Variante agotada: en Productosdb.jsx se le pone `status: "NoStock"` al color.
+Se aceptan tambien "No Stock" y "nostock" para que no falle por como se escriba.
+*/
+const sinStock = opcion => ['nostock', 'agotado'].includes(
+  String(opcion?.status || '').replace(/\s+/g, '').toLowerCase()
+)
+
 const leerCarrito = () => {
   try {
     return JSON.parse(localStorage.getItem('carritojammy')) || []
@@ -60,7 +68,7 @@ const Paginaproducto = ({ tituloUrl, tipocliente }) => {
   const esMayorista = tipocliente === "m"
   const variantes = Array.isArray(producto?.colores) ? producto.colores : null
 
-  const [variante, setVariante] = useState(variantes?.length === 1 ? variantes[0] : null)
+  const [variante, setVariante] = useState(variantes?.length === 1 && !sinStock(variantes[0]) ? variantes[0] : null)
   const [sheetVariante, setSheetVariante] = useState(false)
   const [compraPendiente, setCompraPendiente] = useState(false)
   const [popupOrvis, setPopupOrvis] = useState(false)
@@ -214,6 +222,13 @@ const Paginaproducto = ({ tituloUrl, tipocliente }) => {
   Si el pop-up de orvis se cierra de cualquier forma, el pedido sigue al checkout.
   */
   const comprar = (opcion = variante) => {
+    // Una variante agotada nunca llega al carrito
+    if (opcion && sinStock(opcion)) {
+      setVariante(null)
+      setCompraPendiente(true)
+      setSheetVariante(true)
+      return
+    }
     if (variantes && !opcion) {
       setCompraPendiente(true)
       setSheetVariante(true)
@@ -237,18 +252,23 @@ const Paginaproducto = ({ tituloUrl, tipocliente }) => {
 
   const botonesVariante = (onElegir) => (
     <div className="pdp-variantes">
-      {variantes.map(opcion => (
-        <button
-          type="button"
-          key={opcion.id}
-          className={`pdp-variante ${variante?.id === opcion.id ? 'activa' : ''}`}
-          aria-pressed={variante?.id === opcion.id}
-          onClick={() => onElegir(opcion)}
-        >
-          {opcion.img && <img src={opcion.img} alt="" />}
-          {opcion.texto}
-        </button>
-      ))}
+      {variantes.map(opcion => {
+        const agotada = sinStock(opcion)
+        return (
+          <button
+            type="button"
+            key={opcion.id}
+            className={`pdp-variante ${variante?.id === opcion.id ? 'activa' : ''} ${agotada ? 'agotada' : ''}`}
+            aria-pressed={variante?.id === opcion.id}
+            disabled={agotada}
+            onClick={() => { if (!agotada) onElegir(opcion) }}
+          >
+            {opcion.img && <img src={opcion.img} alt="" />}
+            {opcion.texto}
+            {agotada && <span className="pdp-variante-agotada">Agotado</span>}
+          </button>
+        )
+      })}
     </div>
   )
 

@@ -126,7 +126,7 @@ const productosdb = [
             }
             
         ],
-        status: "No Stock",
+        status: "disponible",
         colores: "Unicolor",
         edad: ["+8"],
         edad2: "+8",
@@ -279,7 +279,7 @@ const productosdb = [
         id: 378,
         titulo: "Tiburon o Delfin Control Remoto",
         preciomayorista: 74900,
-        precio: 99900,
+        precio: 89900,
         descripcion: '',
         imagenes: [
             {
@@ -288,11 +288,7 @@ const productosdb = [
             },
             {
                 tipo: "imagen",
-                url: "/producto378-delfin1.webp"
-            },
-            {
-                tipo: "video",
-                url: "/producto378-video.mp4"
+                url: "/producto378-letra.webp"
             },
             {
                 tipo: "imagen",
@@ -302,14 +298,16 @@ const productosdb = [
                 tipo: "imagen",
                 url: "/producto378-tiburon3.webp"
             },
+            
             {
                 tipo: "imagen",
-                url: "/producto378-pasos.webp"
+                url: "/producto378-delfin1.webp"
             },
             {
-                tipo: "imagen",
-                url: "/producto378-letra.webp"
+                tipo: "video",
+                url: "/producto378-video.mp4"
             }
+            
         ],
         // El carrusel sale en este orden tal cual (el video va de tercero). Sin esta
         // bandera la galería sube el video al primer puesto, como en el resto del catálogo.
@@ -451,7 +449,10 @@ const productosdb = [
             },
             {
                 id: 406,
-                texto: "Blanco con Negro"
+                texto: "Blanco con Negro",
+                // Variante agotada: el boton sale marcado y no se puede elegir.
+                // Para volver a venderla, borra esta linea.
+                status: "NoStock"
             }
             ],
         edad: ["+3"],
