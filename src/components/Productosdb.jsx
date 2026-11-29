@@ -41,19 +41,21 @@ const productosdb = [
         imagenes: [
             {
                 tipo: "imagen",
-                url: "/producto395-1.webp"
+                url: "/producto395-3.webp"
             },
+            
             {
                 tipo: "imagen",
                 url: "/producto395-2.webp"
             },
-            {
-                tipo: "imagen",
-                url: "/producto395-3.webp"
-            },
+            
             {
                 tipo: "imagen",
                 url: "/producto395-4.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto395-5.webp"
             },
             {
                 tipo: "video",
