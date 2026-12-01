@@ -1,143 +1,115 @@
 
 const productosdb = [
     {
-        id: 376,
-        titulo: "M416 Hidrogel Recargable con Luz y Humo",
-        preciomayorista: 89900,
-        precio: 129900,
-        descripcion: ['Luz en el cañon', 'Mira telescopica', 'Proveedor extendido', 'Proveedor mediano' , 'Cañon corto' ,'Lanzadora', 'Bateria recargable', 'Cargador USB', 'Proveedor', 'Duracion bateria: 2h'],
+        id: 378,
+        titulo: "Tiburon o Delfin Control Remoto",
+        preciomayorista: 74900,
+        precio: 89900,
+        descripcion: '',
         imagenes: [
             {
                 tipo: "imagen",
-                url: "/producto376e.webp" 
+                url: "/producto378-tiburon1.webp"
             },
             {
                 tipo: "imagen",
-                url: "/producto376f.webp" 
+                url: "/producto378-letra.webp"
             },
             {
                 tipo: "imagen",
-                url: "/producto376g.webp" 
+                url: "/producto378-tiburon2.webp"
             },
             {
                 tipo: "imagen",
-                url: "/producto376a.webp" 
-            },
-            
-        ],
-        status: "disponible",
-        colores: "Unicolor",
-        edad: ["+8"],
-        edad2: "+8",
-        categoria: "punteria",
-        genero: "ninos"
-    },
-    {
-        id: 395,
-        titulo: "MP5 Hidrogel Recargable con Luz y Humo",
-        preciomayorista: 89900,
-        precio: 79900,
-        descripcion: ['Luz en el cañon', 'Humo en el cañon', 'Proveedor granada','Lanzadora', 'Bateria recargable', 'Cargador USB', 'Duracion bateria: 2h'],
-        imagenes: [
-            {
-                tipo: "imagen",
-                url: "/producto395-3.webp"
+                url: "/producto378-tiburon3.webp"
             },
             
             {
                 tipo: "imagen",
-                url: "/producto395-2.webp"
-            },
-            
-            {
-                tipo: "imagen",
-                url: "/producto395-4.webp"
-            },
-            {
-                tipo: "imagen",
-                url: "/producto395-5.webp"
+                url: "/producto378-delfin1.webp"
             },
             {
                 tipo: "video",
-                url: "/producto395f.mp4"
+                url: "/producto378-video.mp4"
             }
+            
         ],
-        // El carrusel sale en este orden tal cual. Sin esta bandera la galeria
-        // sube el video al primer puesto, como en el resto del catalogo.
+        // El carrusel sale en este orden tal cual (el video va de tercero). Sin esta
+        // bandera la galería sube el video al primer puesto, como en el resto del catálogo.
         ordenfijo: true,
         status: "disponible",
-        colores: "Azul",
+        colores: [
+            {
+                id: 378,
+                texto: "Tiburon"
+            },
+            {
+                id: 399,
+                texto: "Delfin"
+            }
+        ],
         edad: ["+8"],
         edad2: "+8",
         categoria: "punteria",
-        genero: "ninos"
+        genero: "unisex"
     },
     {
-        id: 375,
-        titulo: "Minigun Hidrogel Recargable",
-        preciomayorista: 114900,
-        precio: 129900,
-        descripcion: ['Cañon giratorio', 'Lanzadora', 'Bateria recargable', 'Cargador USB', 'Proveedor', 'Duracion bateria: 2h'],
+        id: 387,
+        titulo: "Perro Caminador, Repetidor y de Sensor",
+        preciomayorista: 69900,
+        precio: 79900,
+        descripcion: [''],
         imagenes: [
             {
                 tipo: "imagen",
-                url: "/producto375b.webp" 
+                url: "/producto387-1.webp"
             },
             {
                 tipo: "imagen",
-                url: "/producto375c.webp" 
+                url: "/producto387-2.webp"
             },
             {
                 tipo: "imagen",
-                url: "/producto375d.webp" 
+                url: "/producto387-3.webp"
             },
             {
                 tipo: "imagen",
-                url: "/producto375e.webp" 
+                url: "/producto387-4.webp"
             },
             {
-                tipo: "video",
-                url: "/producto375b.mp4" 
+                tipo: "imagen",
+                url: "/producto387-5.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto387-6.webp"
             }
         ],
         status: "disponible",
-        colores: "Unicolor",
-        edad: ["+8"],
-        edad2: "+8",
-        categoria: "punteria",
-        genero: "ninos"
-    },
-    {
-        id: 401,
-        titulo: "M16 Hidrogel Recargable con Luz y Humo",
-        preciomayorista: 89900,
-        precio: 119900,
-        descripcion: ['Luz en el cañon', 'Humo en el cañon', 'Proveedor granada','Lanzadora', 'Bateria recargable', 'Cargador USB', 'Duracion bateria: 2h'],
-        imagenes: [
+        colores: [
             {
-                tipo: "imagen",
-                url: "/producto401a.webp" 
+                id: 407,
+                texto: "Cafe"
             },
             {
-                tipo: "imagen",
-                url: "/producto401b.webp" 
+                id: 408,
+                texto: "Blanco",
+                // Variante agotada: el boton sale marcado y no se puede elegir.
+                // Para volver a venderla, borra esta linea.
+                status: "NoStock"
             },
             {
-                tipo: "imagen",
-                url: "/producto401c.webp" 
-            },
-            {
-                tipo: "imagen",
-                url: "/producto401d.webp" 
+                id: 406,
+                texto: "Blanco con Negro",
+                // Variante agotada: el boton sale marcado y no se puede elegir.
+                // Para volver a venderla, borra esta linea.
+                status: "NoStock"
             }
-            
-        ],
-        status: "disponible",
-        colores: "Unicolor",
-        edad: ["+8"],
-        edad2: "+8",
+            ],
+        edad: ["+3"],
+        edad2: "+3",
         categoria: "punteria",
-        genero: "ninos"
+        genero: "unisex"
     },
     {
         id: 388,
@@ -219,6 +191,89 @@ const productosdb = [
         genero: "unisex"
     },
     {
+        id: 381,
+        titulo: "Computador con Pantalla y Mousee",
+        preciomayorista: 34900,
+        precio: 59900,
+        descripcion: ``,
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto2a.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto2b.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto2c.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto2d.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto2e.webp"
+            },
+            {
+                tipo: "video",
+                url: "/producto2f.mp4"
+            }
+        ],
+        // El carrusel sale en este orden tal cual. Sin esta bandera la galeria
+        // sube el video al primer puesto, como en el resto del catalogo.
+        ordenfijo: true,
+        status: "disponible",
+        colores: [
+            {
+                id: 386,
+                texto: "Princesas"
+            },
+            {
+                id: 400,
+                texto: "Spiderman"
+            }
+        ],
+        edad: ["+3", "+6", "+8"],
+        edad2: "+3",
+        categoria: "educativo",
+        genero: "unisex"
+    },
+    {
+        id: 376,
+        titulo: "M416 Hidrogel Recargable con Luz y Humo",
+        preciomayorista: 89900,
+        precio: 129900,
+        descripcion: ['Luz en el cañon', 'Mira telescopica', 'Proveedor extendido', 'Proveedor mediano' , 'Cañon corto' ,'Lanzadora', 'Bateria recargable', 'Cargador USB', 'Proveedor', 'Duracion bateria: 2h'],
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto376e.webp" 
+            },
+            {
+                tipo: "imagen",
+                url: "/producto376f.webp" 
+            },
+            {
+                tipo: "imagen",
+                url: "/producto376g.webp" 
+            },
+            {
+                tipo: "imagen",
+                url: "/producto376a.webp" 
+            },
+            
+        ],
+        status: "disponible",
+        colores: "Unicolor",
+        edad: ["+8"],
+        edad2: "+8",
+        categoria: "punteria",
+        genero: "ninos"
+    },
+    {
         id: 373,
         titulo: "Subfusil Hidrogel MP5 Recargable",
         preciomayorista: 74900,
@@ -244,6 +299,40 @@ const productosdb = [
         edad2: "+8",
         categoria: "punteria",
         genero: "ninos"
+    },
+    {
+        id: 380,
+        titulo: "Velociraptor Dinosaurio a Control y Vapor",
+        preciomayorista: 74900,
+        precio: 79900,
+        descripcion: '',
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto380b.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto380a.webp"
+            },
+            {
+                tipo: "video",
+                url: "/producto380c.mp4"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto380d.webp"
+            }
+        ],
+        // El carrusel sale en este orden tal cual. Sin esta bandera la galeria
+        // sube el video al primer puesto, como en el resto del catalogo.
+        ordenfijo: true,
+        status: "disponible",
+        colores: "Unicolor",
+        edad: ["+8"],
+        edad2: "+8",
+        categoria: "punteria",
+        genero: "unisex"
     },
     {
         id: 409,
@@ -276,59 +365,6 @@ const productosdb = [
         ],
         status: "disponible",
         colores: "Unicolor",
-        edad: ["+8"],
-        edad2: "+8",
-        categoria: "punteria",
-        genero: "ninos"
-    },
-    {
-        id: 378,
-        titulo: "Tiburon o Delfin Control Remoto",
-        preciomayorista: 74900,
-        precio: 89900,
-        descripcion: '',
-        imagenes: [
-            {
-                tipo: "imagen",
-                url: "/producto378-tiburon1.webp"
-            },
-            {
-                tipo: "imagen",
-                url: "/producto378-letra.webp"
-            },
-            {
-                tipo: "imagen",
-                url: "/producto378-tiburon2.webp"
-            },
-            {
-                tipo: "imagen",
-                url: "/producto378-tiburon3.webp"
-            },
-            
-            {
-                tipo: "imagen",
-                url: "/producto378-delfin1.webp"
-            },
-            {
-                tipo: "video",
-                url: "/producto378-video.mp4"
-            }
-            
-        ],
-        // El carrusel sale en este orden tal cual (el video va de tercero). Sin esta
-        // bandera la galería sube el video al primer puesto, como en el resto del catálogo.
-        ordenfijo: true,
-        status: "disponible",
-        colores: [
-            {
-                id: 378,
-                texto: "Tiburon"
-            },
-            {
-                id: 399,
-                texto: "Delfin"
-            }
-        ],
         edad: ["+8"],
         edad2: "+8",
         categoria: "punteria",
@@ -404,7 +440,7 @@ const productosdb = [
                 url: "/producto384c.webp" 
             },
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Rosada, Gris, Azul, Cafe",
         edad: ["+0", "+3", "+6", "+8"],
         edad2: "+8",
@@ -412,59 +448,44 @@ const productosdb = [
         genero: "ninos"
     },
     {
-        id: 387,
-        titulo: "Perro Caminador, Repetidor y de Sensor",
-        preciomayorista: 69900,
+        id: 395,
+        titulo: "MP5 Hidrogel Recargable con Luz y Humo",
+        preciomayorista: 89900,
         precio: 79900,
-        descripcion: [''],
+        descripcion: ['Luz en el cañon', 'Humo en el cañon', 'Proveedor granada','Lanzadora', 'Bateria recargable', 'Cargador USB', 'Duracion bateria: 2h'],
         imagenes: [
             {
                 tipo: "imagen",
-                url: "/producto387-1.webp"
+                url: "/producto395-3.webp"
+            },
+            
+            {
+                tipo: "imagen",
+                url: "/producto395-2.webp"
+            },
+            
+            {
+                tipo: "imagen",
+                url: "/producto395-4.webp"
             },
             {
                 tipo: "imagen",
-                url: "/producto387-2.webp"
+                url: "/producto395-5.webp"
             },
             {
-                tipo: "imagen",
-                url: "/producto387-3.webp"
-            },
-            {
-                tipo: "imagen",
-                url: "/producto387-4.webp"
-            },
-            {
-                tipo: "imagen",
-                url: "/producto387-5.webp"
-            },
-            {
-                tipo: "imagen",
-                url: "/producto387-6.webp"
+                tipo: "video",
+                url: "/producto395f.mp4"
             }
         ],
+        // El carrusel sale en este orden tal cual. Sin esta bandera la galeria
+        // sube el video al primer puesto, como en el resto del catalogo.
+        ordenfijo: true,
         status: "disponible",
-        colores: [
-            {
-                id: 407,
-                texto: "Cafe"
-            },
-            {
-                id: 408,
-                texto: "Blanco"
-            },
-            {
-                id: 406,
-                texto: "Blanco con Negro",
-                // Variante agotada: el boton sale marcado y no se puede elegir.
-                // Para volver a venderla, borra esta linea.
-                status: "NoStock"
-            }
-            ],
-        edad: ["+3"],
+        colores: "Azul",
+        edad: ["+8"],
         edad2: "+8",
         categoria: "punteria",
-        genero: "unisex"
+        genero: "ninos"
     },
     {
         id: 385,
@@ -488,71 +509,8 @@ const productosdb = [
         ],
         status: "disponible",
         colores: "Roja, Negra, Gris, Azul, Amarilla",
-        edad: ["+3", "+6", "+8"],
-        edad2: "+8",
-        categoria: "punteria",
-        genero: "ninos"
-    },
-    {
-        id: 380,
-        titulo: "Velociraptor Dinosaurio a Control y Vapor",
-        preciomayorista: 74900,
-        precio: 79900,
-        descripcion: '',
-        imagenes: [
-            {
-                tipo: "imagen",
-                url: "/producto380b.webp"
-            },
-            {
-                tipo: "imagen",
-                url: "/producto380a.webp"
-            },
-            {
-                tipo: "video",
-                url: "/producto380c.mp4"
-            },
-            {
-                tipo: "imagen",
-                url: "/producto380d.webp"
-            }
-        ],
-        // El carrusel sale en este orden tal cual. Sin esta bandera la galeria
-        // sube el video al primer puesto, como en el resto del catalogo.
-        ordenfijo: true,
-        status: "disponible",
-        colores: "Unicolor",
-        edad: ["+8"],
-        edad2: "+8",
-        categoria: "punteria",
-        genero: "unisex"
-    },
-    
-    {
-        id: 379,
-        titulo: "Drifter Lancha Control Remoto",
-        preciomayorista: 74900,
-        precio: 109900,
-        descripcion: '',
-        imagenes: [
-            {
-                tipo: "imagen",
-                url: "/producto379a.webp" 
-            },
-            {
-                tipo: "imagen",
-                url: "/producto379b.webp" 
-            },
-            {
-                tipo: "video",
-                url: "/producto379c.mp4" 
-            }
-            
-        ],
-        status: "disponible",
-        colores: "Unicolor",
-        edad: ["+8"],
-        edad2: "+8",
+        edad: ["+6", "+8"],
+        edad2: "+6",
         categoria: "punteria",
         genero: "unisex"
     },
@@ -579,6 +537,90 @@ const productosdb = [
                 tipo: "video",
                 url: "/producto371d.mp4" 
             },
+            
+        ],
+        status: "disponible",
+        colores: "Unicolor",
+        edad: ["+8"],
+        edad2: "+8",
+        categoria: "punteria",
+        genero: "ninos"
+    },
+    
+    {
+        id: 379,
+        titulo: "Drifter Lancha Control Remoto",
+        preciomayorista: 74900,
+        precio: 109900,
+        descripcion: '',
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto379a.webp" 
+            },
+            {
+                tipo: "imagen",
+                url: "/producto379b.webp" 
+            },
+            {
+                tipo: "video",
+                url: "/producto379c.mp4" 
+            }
+            
+        ],
+        status: "No stock",
+        colores: "Unicolor",
+        edad: ["+8"],
+        edad2: "+8",
+        categoria: "punteria",
+        genero: "unisex"
+    },
+    {
+        id: 382,
+        titulo: "Dinosaurio Za Za",
+        preciomayorista: 74900,
+        precio: 49900,
+        descripcion: '',
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto382a.webp" 
+            },
+            {
+                tipo: "imagen",
+                url: "/producto382b.webp" 
+            },
+        ],
+        status: "disponible",
+        colores: "Unicolor",
+        edad: ["+8"],
+        edad2: "+8",
+        categoria: "punteria",
+        genero: "unisex"
+    },
+    {
+        id: 401,
+        titulo: "M16 Hidrogel Recargable con Luz y Humo",
+        preciomayorista: 89900,
+        precio: 119900,
+        descripcion: ['Luz en el cañon', 'Humo en el cañon', 'Proveedor granada','Lanzadora', 'Bateria recargable', 'Cargador USB', 'Duracion bateria: 2h'],
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto401a.webp" 
+            },
+            {
+                tipo: "imagen",
+                url: "/producto401b.webp" 
+            },
+            {
+                tipo: "imagen",
+                url: "/producto401c.webp" 
+            },
+            {
+                tipo: "imagen",
+                url: "/producto401d.webp" 
+            }
             
         ],
         status: "disponible",
@@ -615,7 +657,7 @@ const productosdb = [
         status: "disponible",
         colores: "Azul, Rosado",
         edad: ["+0"],
-        edad2: "+3",
+        edad2: "+0",
         categoria: "didacticos",
         genero: "unisex"
     },
@@ -656,83 +698,44 @@ const productosdb = [
         seccion: 'Terrenaitor',
         colores: "Unicolor",
         edad: ["+6", "+8"],
-        edad2: "+8",
+        edad2: "+6",
         categoria: "punteria",
         genero: "ninos"
     },
     {
-        id: 381,
-        titulo: "Computador con Pantalla y Mousee",
-        preciomayorista: 34900,
-        precio: 59900,
-        descripcion: ``,
+        id: 375,
+        titulo: "Minigun Hidrogel Recargable",
+        preciomayorista: 114900,
+        precio: 129900,
+        descripcion: ['Cañon giratorio', 'Lanzadora', 'Bateria recargable', 'Cargador USB', 'Proveedor', 'Duracion bateria: 2h'],
         imagenes: [
             {
                 tipo: "imagen",
-                url: "/producto2a.webp"
+                url: "/producto375b.webp" 
             },
             {
                 tipo: "imagen",
-                url: "/producto2b.webp"
+                url: "/producto375c.webp" 
             },
             {
                 tipo: "imagen",
-                url: "/producto2c.webp"
+                url: "/producto375d.webp" 
             },
             {
                 tipo: "imagen",
-                url: "/producto2d.webp"
-            },
-            {
-                tipo: "imagen",
-                url: "/producto2e.webp"
+                url: "/producto375e.webp" 
             },
             {
                 tipo: "video",
-                url: "/producto2f.mp4"
+                url: "/producto375b.mp4" 
             }
-        ],
-        // El carrusel sale en este orden tal cual. Sin esta bandera la galeria
-        // sube el video al primer puesto, como en el resto del catalogo.
-        ordenfijo: true,
-        status: "disponible",
-        colores: [
-            {
-                id: 386,
-                texto: "Princesas"
-            },
-            {
-                id: 400,
-                texto: "Spiderman"
-            }
-        ],
-        edad: ["+3", "+6", "+8"],
-        edad2: "+3",
-        categoria: "educativo",
-        genero: "ninas"
-    },
-    {
-        id: 382,
-        titulo: "Dinosaurio Za Za",
-        preciomayorista: 74900,
-        precio: 49900,
-        descripcion: '',
-        imagenes: [
-            {
-                tipo: "imagen",
-                url: "/producto382a.webp" 
-            },
-            {
-                tipo: "imagen",
-                url: "/producto382b.webp" 
-            },
         ],
         status: "disponible",
         colores: "Unicolor",
         edad: ["+8"],
         edad2: "+8",
         categoria: "punteria",
-        genero: "unisex"
+        genero: "ninos"
     },
     {
         id: 370,
@@ -936,7 +939,7 @@ const productosdb = [
         edad: ["+8"],
         edad2: "+8",
         categoria: "punteria",
-        genero: "ninos"
+        genero: "unisex"
     },
     {
         id: 179,
@@ -951,7 +954,7 @@ const productosdb = [
                 url: "/producto179a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+0", "+3"],
         edad2: "+3",
@@ -985,7 +988,7 @@ const productosdb = [
                 url: "/producto62d.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Rosada, Azul",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -1015,7 +1018,7 @@ const productosdb = [
                 url: "/producto70c.mp4" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -1023,44 +1026,90 @@ const productosdb = [
         genero: "ninas"
     },
     {
-        id: 362,
-        titulo: "Orvis Hidrogel X 10.000 Unds",
-        preciomayorista: 5900,
-        precio: 7900,
-        referencia: "",
-        descripcion: `Orvis de hidrogel para lanzadoras, debes dejarlas minimo 3 horas en agua completamente sumergidas, luego las escurres y las agregas al cargador `,
+        id: 413,
+        titulo: "Pato Bailarín con Luces y Música",
+        preciomayorista: 32900,
+        precio: 42900,
+        descripcion: ['Baila solo', 'Luces de colores', 'Música', 'Camina y mueve las alas', 'Funciona con pilas', 'Botonera sencilla'],
         imagenes: [
             {
                 tipo: "imagen",
-                url: "/orvishidro.webp" 
+                url: "/producto413-1.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto413-2.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto413-3.webp"
             }
         ],
         status: "disponible",
-        colores: "Unicolor",
-        edad: ["+8"],
+        edad: ["+3"],
         edad2: "+3",
-        categoria: "punteria",
-        genero: "ninos"
+        categoria: "mascotas",
+        genero: "unisex"
     },
     {
-        id: 402,
-        titulo: "Orvis Hidrogel Fluorescentes X 10.000 Unds",
-        preciomayorista: 5900,
-        precio: 8900,
-        referencia: "",
-        descripcion: `Orvis de hidrogel para lanzadoras, debes dejarlas minimo 3 horas en agua completamente sumergidas, luego las escurres y las agregas al cargador `,
+        id: 416,
+        titulo: "Moto Armable de Bloques con Casco, 402 Piezas",
+        preciomayorista: 37900,
+        precio: 47900,
+        descripcion: ['402 piezas', 'Casco armable aparte', 'Soporte para exhibirla', 'Manual guía paso a paso', 'Mide 16,5 x 10,5 cm armada', 'Cuatro colores'],
         imagenes: [
             {
                 tipo: "imagen",
-                url: "/orvishidro.webp" 
+                url: "/producto416-1.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto416-2.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto416-3.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto416-4.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto416-5.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto416-6.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto416-7.webp"
             }
         ],
         status: "disponible",
-        colores: "Unicolor",
-        edad: ["+8"],
-        edad2: "+3",
-        categoria: "punteria",
-        genero: "ninos"
+        colores: [
+            {
+                id: 422,
+                texto: "Negra"
+            },
+            {
+                id: 423,
+                texto: "Verde"
+            },
+            {
+                id: 424,
+                texto: "Naranja"
+            },
+            {
+                id: 425,
+                texto: "Roja"
+            }
+            ],
+        edad: ["+6", "+8"],
+        edad2: "+6",
+        categoria: "legos",
+        genero: "unisex"
     },
     {
         id: 100,
@@ -1142,7 +1191,7 @@ const productosdb = [
                 url: "/producto74b.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -1162,7 +1211,7 @@ const productosdb = [
                 url: "/producto115a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+0", "+3", "+6", "+8"],
         edad2: "+3",
@@ -1209,7 +1258,7 @@ const productosdb = [
                 url: "/producto53b.mp4" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Rojo",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -1257,7 +1306,7 @@ const productosdb = [
                 url: "/producto78b.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -1277,7 +1326,7 @@ const productosdb = [
                 url: "/producto101a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -1309,7 +1358,7 @@ const productosdb = [
                 url: "/producto14c.mp4"
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Rojo, Morado",
         edad: ["+6", "+8"],
         edad2: "+3",
@@ -1331,7 +1380,7 @@ const productosdb = [
                 url: "/producto69a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+6", "+8"],
         edad2: "+3",
@@ -1351,7 +1400,7 @@ const productosdb = [
                 url: "/producto114a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+6", "+8"],
         edad2: "+3",
@@ -1371,7 +1420,7 @@ const productosdb = [
                 url: "/producto131a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -1398,7 +1447,7 @@ const productosdb = [
                 url: "/producto15a.webp"
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Amarillo, Rojo",
         edad: ["+6", "+8"],
         edad2: "+6",
@@ -1418,7 +1467,7 @@ const productosdb = [
                 url: "/producto118a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -1468,7 +1517,7 @@ const productosdb = [
                 url: "/producto77a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+6", "+8"],
         edad2: "+3",
@@ -1495,7 +1544,7 @@ const productosdb = [
                 url: "/producto59b.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Rosado",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -1530,7 +1579,7 @@ const productosdb = [
                 url: "/producto1a.webp"
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Rosado",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -1555,7 +1604,7 @@ const productosdb = [
                 url: "/producto33b.mp4" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Amarillo",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -1582,7 +1631,7 @@ const productosdb = [
                 url: "/producto54b.mp4" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Amarillo",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -1609,7 +1658,7 @@ const productosdb = [
                 url: "/producto61b.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Rosada",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -1636,7 +1685,7 @@ const productosdb = [
                 url: "/producto30b.mp4" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Amarillo",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -1663,7 +1712,7 @@ const productosdb = [
                 url: "/producto60b.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Rosada",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -1683,7 +1732,7 @@ const productosdb = [
                 url: "/producto176a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+0"],
         edad2: "+3",
@@ -1708,7 +1757,7 @@ const productosdb = [
                 url: "/producto31b.mp4" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Amarillo",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -1762,7 +1811,7 @@ const productosdb = [
                 url: "/producto75b.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -1789,7 +1838,7 @@ const productosdb = [
                 url: "/producto79b.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -1809,7 +1858,7 @@ const productosdb = [
                 url: "/producto105a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+6", "+8"],
         edad2: "+3",
@@ -1830,7 +1879,7 @@ const productosdb = [
                 url: "/producto116a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+0", "+3", "+6", "+8"],
         edad2: "+3",
@@ -1874,7 +1923,7 @@ const productosdb = [
                 url: "/producto148a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -1895,7 +1944,7 @@ const productosdb = [
                 url: "/producto168a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+0", "+3", "+6", "+8"],
         edad2: "+3",
@@ -1915,7 +1964,7 @@ const productosdb = [
                 url: "/producto167a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Avengers, Mickey Mouse, Cars, Frozen",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -1955,7 +2004,7 @@ const productosdb = [
                 url: "/producto181a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -1975,7 +2024,7 @@ const productosdb = [
                 url: "/producto178a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3"],
         edad2: "+3",
@@ -2015,7 +2064,7 @@ const productosdb = [
                 url: "/producto182a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+0", "+3"],
         edad2: "+3",
@@ -2035,7 +2084,7 @@ const productosdb = [
                 url: "/producto186a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+0", "+3"],
         edad2: "+3",
@@ -2055,7 +2104,7 @@ const productosdb = [
                 url: "/producto187a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+0", "+3"],
         edad2: "+3",
@@ -2075,7 +2124,7 @@ const productosdb = [
                 url: "/producto188a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+6", "+8"],
         edad2: "+3",
@@ -2139,7 +2188,7 @@ const productosdb = [
                 url: "/producto218b.webp" 
             } 
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Optimus Prime, Bumblee Bee",
         edad: ["+6", "+8"],
         edad2: "+3",
@@ -2163,7 +2212,7 @@ const productosdb = [
                 url: "/producto271a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+6", "+8"],
         edad2: "+3",
@@ -2183,7 +2232,7 @@ const productosdb = [
                 url: "/producto281a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+6", "+8"],
         edad2: "+3",
@@ -2203,7 +2252,7 @@ const productosdb = [
                 url: "/producto107a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -2223,7 +2272,7 @@ const productosdb = [
                 url: "/producto248a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -2243,7 +2292,7 @@ const productosdb = [
                 url: "/producto135a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -2263,7 +2312,7 @@ const productosdb = [
                 url: "/producto249a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -2283,7 +2332,7 @@ const productosdb = [
                 url: "/producto170a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -2303,7 +2352,7 @@ const productosdb = [
                 url: "/producto256a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+0", "+3", "+6", "+8"],
         edad2: "+6",
@@ -2343,7 +2392,7 @@ const productosdb = [
                 url: "/producto223a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+0", "+3", "+6", "+8"],
         edad2: "+3",
@@ -2374,7 +2423,7 @@ const productosdb = [
                 url: "/producto63c.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Rosada",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -2399,7 +2448,7 @@ const productosdb = [
                 url: "/producto55a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Grafiti",
         edad: ["+6", "+8"],
         edad2: "+6",
@@ -2430,7 +2479,7 @@ const productosdb = [
                 url: "/producto64c.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Rosada",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -2496,7 +2545,7 @@ const productosdb = [
                 url: "/producto32e.mp4" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Rosado, Azul",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -2590,7 +2639,7 @@ const productosdb = [
                 url: "/producto48b.mp4" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Amarillo",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -2646,7 +2695,7 @@ const productosdb = [
                 url: "/producto10c.mp4"
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Rojo, Amarillo",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -2667,7 +2716,7 @@ const productosdb = [
                 url: "/producto17a.webp"
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Rosada",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -2690,7 +2739,7 @@ const productosdb = [
                 url: "/producto8a.webp"
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Rosado",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -2721,7 +2770,7 @@ const productosdb = [
                 url: "/producto11c.mp4"
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Amarillo, Negro",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -2750,7 +2799,7 @@ const productosdb = [
                 url: "/producto34c.mp4"
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Azul, Naranja",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -2810,7 +2859,7 @@ const productosdb = [
                 url: "/producto12a.webp"
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Neon",
         edad: ["+6", "+8"],
         edad2: "+3",
@@ -2841,7 +2890,7 @@ const productosdb = [
                 url: "producto3c.webp"
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Azul, Rosado",
         edad: ["+6", "+8"],
         edad2: "+3",
@@ -2946,7 +2995,7 @@ const productosdb = [
                 url: "/producto16b.webp"
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Grafiti, Negro",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -3181,7 +3230,7 @@ const productosdb = [
                 url: "/producto2f.mp4"
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: [
             {
                 id: 386,
@@ -3210,7 +3259,7 @@ const productosdb = [
                 url: "/producto193a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -3230,7 +3279,7 @@ const productosdb = [
                 url: "/producto361a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+6", "+8"],
         edad2: "+3",
@@ -3254,7 +3303,7 @@ const productosdb = [
                 url: "/producto290b.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Spiderman, Capitan America, Hulk",
         edad: ["+6", "+8"],
         edad2: "+6",
@@ -3294,7 +3343,7 @@ const productosdb = [
                 url: "/producto304a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+6", "+8"],
         edad2: "+6",
@@ -3314,7 +3363,7 @@ const productosdb = [
                 url: "/producto341a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -3338,7 +3387,7 @@ const productosdb = [
                 url: "/producto192b.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+6", "+8"],
         edad2: "+3",
@@ -3378,7 +3427,7 @@ const productosdb = [
                 url: "/producto296a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+6", "+8"],
         edad2: "+6",
@@ -3398,7 +3447,7 @@ const productosdb = [
                 url: "/producto221a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -3418,7 +3467,7 @@ const productosdb = [
                 url: "/producto198a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -3483,7 +3532,7 @@ const productosdb = [
                 url: "/producto269a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -3504,7 +3553,7 @@ const productosdb = [
                 url: "/producto4a.webp"
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Rosado",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -3524,7 +3573,7 @@ const productosdb = [
                 url: "/producto270a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -3544,7 +3593,7 @@ const productosdb = [
                 url: "/producto219a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -3564,7 +3613,7 @@ const productosdb = [
                 url: "/producto133a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -3572,89 +3621,111 @@ const productosdb = [
         genero: "ninas"
     },
     {
-        id: 67,
-        titulo: "Cubo Rubik 3X3 Fino",
-        preciomayorista: 6900,
-        precio: 14900,
-        descripcion: `¡Eleva el desafío con el Cubo Rubik 3x3 Fino! Este cubo de fama mundial ha sido reinventado con un material de alta calidad y diseño de vanguardia para una experiencia de resolución aún más emocionante y ágil.
-
-        El material fino proporciona un giro suave y rápido en cada movimiento, lo que te permite avanzar a través de las complejas combinaciones de colores con facilidad y destreza. Cada giro es satisfactorio y preciso, lo que agrega una capa adicional de emoción a la resolución del cubo!`,
+        id: 411,
+        titulo: "Bolso Tocador de Maquillaje con Espejo y Secador",
+        preciomayorista: 34900,
+        precio: 44900,
+        descripcion: ['Se abre y se vuelve tocador', 'Espejo', 'Secador de juguete', 'Set de maquillaje de juguete', 'Cepillo y accesorios', 'Correa para colgar'],
         imagenes: [
             {
                 tipo: "imagen",
-                url: "/producto67a.webp" 
-            }
-        ],
-        status: "disponible",
-        colores: "Unicolor",
-        edad: ["+6", "+8"],
-        edad2: "+3",
-        categoria: "educativo",
-        genero: "unisex"
-    },
-    {
-        id: 68,
-        titulo: "Cubo Rubik 2X2 Fino",
-        preciomayorista: 6500,
-        precio: 13900,
-        descripcion: `¡Eleva el desafío con el Cubo Rubik 2x2 Fino! Este cubo de fama mundial ha sido reinventado con un material de alta calidad y diseño de vanguardia para una experiencia de resolución aún más emocionante y ágil.
-
-        El material fino proporciona un giro suave y rápido en cada movimiento, lo que te permite avanzar a través de las complejas combinaciones de colores con facilidad y destreza. Cada giro es satisfactorio y preciso, lo que agrega una capa adicional de emoción a la resolución del cubo!`,
-        imagenes: [
-            {
-                tipo: "imagen",
-                url: "/producto68a.webp" 
-            }
-        ],
-        status: "disponible",
-        colores: "Unicolor",
-        edad: ["+6", "+8"],
-        edad2: "+3",
-        categoria: "educativo",
-        genero: "unisex"
-    },
-    {
-        id: 268,
-        titulo: "Cubo Rubik 5x5",
-        preciomayorista: 22900,
-        precio: 34999,
-        referencia: "EQY905",
-        descripcion: ``,
-        imagenes: [
-            {
-                tipo: "imagen",
-                url: "/producto268a.webp" 
-            }
-        ],
-        status: "disponible",
-        colores: "Unicolor",
-        edad: ["+6", "+8"],
-        edad2: "+3",
-        categoria: "educativo",
-        genero: "unisex"
-    },
-    {
-        id: 267,
-        titulo: "Cubo Rubik 4x4",
-        preciomayorista: 16999,
-        precio: 29999,
-        referencia: "EQY769",
-        descripcion: ``,
-        imagenes: [
-            {
-                tipo: "imagen",
-                url: "/producto267a.webp" 
+                url: "/producto411-1.webp"
             },
             {
                 tipo: "imagen",
-                url: "/producto267b.webp" 
+                url: "/producto411-2.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto411-3.webp"
             }
         ],
         status: "disponible",
-        colores: "Unicolor",
-        edad: ["+6", "+8"],
+        edad: ["+3"],
         edad2: "+3",
-        categoria: "educativo",
+        categoria: "maquillaje",
+        genero: "ninas"
+    },
+    {
+        id: 410,
+        titulo: "Set de Pádel para Niños, 2 Raquetas y 2 Pelotas",
+        preciomayorista: 36900,
+        precio: 46900,
+        descripcion: ['2 raquetas de pádel', '2 pelotas', 'Funda para cada raqueta', 'Raqueta de 41 x 23 cm', 'Mango acolchado', 'Liviana para maños pequeñas'],
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto410-1.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto410-2.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto410-3.webp"
+            }
+        ],
+        status: "disponible",
+        edad: ["+6"],
+        edad2: "+6",
+        categoria: "accion",
+        genero: "unisex"
+    },
+    {
+        id: 417,
+        titulo: "Karaoke Portátil con Micrófono y Luces",
+        preciomayorista: 42900,
+        precio: 52900,
+        descripcion: ['Micrófono incluido', 'Parlante con luces', 'Bluetooth', 'Batería recargable', 'Asa para cargarlo', 'Mide 15 x 15 cm'],
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto417-1.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto417-2.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto417-3.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto417-4.webp"
+            }
+        ],
+        status: "disponible",
+        edad: ["+3"],
+        edad2: "+3",
+        categoria: "organetas-guitarras",
+        genero: "ninas"
+    },
+    {
+        id: 414,
+        titulo: "Set de 4 Carros de Construcción",
+        preciomayorista: 20900,
+        precio: 30900,
+        descripcion: ['4 carros distintos', 'Grúa, mezcladora, volqueta y retroexcavadora', 'Partes que se mueven', 'Bordes redondeados', 'No necesita pilas', 'Vienen en bolsa'],
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto414-1.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto414-2.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto414-3.webp"
+            }
+        ],
+        status: "disponible",
+        edad: ["+3"],
+        edad2: "+3",
+        categoria: "carros-impulso",
         genero: "unisex"
     },
     {
@@ -3670,7 +3741,7 @@ const productosdb = [
                 url: "/producto106a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -3690,7 +3761,7 @@ const productosdb = [
                 url: "/producto136a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -3710,7 +3781,7 @@ const productosdb = [
                 url: "/producto196a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -3718,23 +3789,25 @@ const productosdb = [
         genero: "ninos"
     },
     {
-        id: 224,
-        titulo: "Twist Juego",
-        preciomayorista: 25999,
-        precio: 34999,
-        referencia: "",
-        descripcion: ``,
+        id: 420,
+        titulo: "Fábrica de Helados de Plastilina",
+        preciomayorista: 36900,
+        precio: 46900,
+        descripcion: ['Maquina de helado suave', 'Maquina de waffles', 'Moldes y accesorios', 'Plastilina de varios colores', 'No necesita pilas', 'Plástico no tóxico'],
         imagenes: [
             {
                 tipo: "imagen",
-                url: "/producto224a.webp" 
+                url: "/producto420-1.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto420-2.webp"
             }
         ],
         status: "disponible",
-        colores: "Unicolor",
-        edad: ["+6", "+8"],
+        edad: ["+3"],
         edad2: "+3",
-        categoria: "educativo",
+        categoria: "doctor-cocina",
         genero: "unisex"
     },
     {
@@ -3750,7 +3823,7 @@ const productosdb = [
                 url: "/producto300a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+6", "+8"],
         edad2: "+6",
@@ -3770,7 +3843,7 @@ const productosdb = [
                 url: "/producto142a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -3791,7 +3864,7 @@ const productosdb = [
                 url: "/producto124a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Amarillo, Rosado, Rojo",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -3812,7 +3885,7 @@ const productosdb = [
                 url: "/producto42a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Beige",
         edad: ["+6", "+8"],
         edad2: "+6",
@@ -3835,7 +3908,7 @@ const productosdb = [
                 url: "/producto19a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Naranja, Verde",
         edad: ["+3", "+6"],
         edad2: "+6",
@@ -3920,7 +3993,7 @@ const productosdb = [
                 url: "/producto57c.mp4" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Verde, Gris",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -3945,7 +4018,7 @@ const productosdb = [
                 url: "/producto66b.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -3967,7 +4040,7 @@ const productosdb = [
                 url: "/producto25a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Surtidos (Mario, Luigi)",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -3988,7 +4061,7 @@ const productosdb = [
                 url: "/producto24a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Surtidos (Thor, Spiderman, Capitan America, Iron Man, Hulk, Batman)",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -4009,7 +4082,7 @@ const productosdb = [
                 url: "/producto26a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Surtidos (Zuma, Marshall, Chase, Skay, Rubble)",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -4051,7 +4124,7 @@ const productosdb = [
         // El carrusel sale en este orden tal cual. Sin esta bandera la galeria
         // sube el video al primer puesto, como en el resto del catalogo.
         ordenfijo: true,
-        status: "disponible",
+        status: "No Stock",
         colores: "Spiderman y Princesas",
         edad: ["+3", "+6", "+8"],
         edad2: "+3",
@@ -4072,7 +4145,7 @@ const productosdb = [
                 url: "/producto29a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Surtidos (Sirenita, Blanca Nieves, Rapunzel, Cenicienta, Bella)",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -4093,7 +4166,7 @@ const productosdb = [
                 url: "/producto27a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Amarillo, Rosado, Verde, Rojo, Morado, Azul",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -4114,7 +4187,7 @@ const productosdb = [
                 url: "/producto28a.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Morado, Rojo, Rosado, Azul, Verde, Amarillo",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -4145,7 +4218,7 @@ const productosdb = [
                 url: "/producto65b.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Grafiti",
         edad: ["+3", "+6"],
         edad2: "+3",
@@ -4172,11 +4245,135 @@ const productosdb = [
                 url: "/producto71b.webp" 
             }
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Rosado, Rojo",
         edad: ["+3", "+6"],
         edad2: "+3",
         categoria: "didacticos",
+        genero: "unisex"
+    },
+    {
+        id: 415,
+        titulo: "Carro Armable de Carreras con Control Remoto",
+        preciomayorista: 47900,
+        precio: 57900,
+        descripcion: ['678 piezas', 'Se arma y después se maneja', 'Control remoto incluido', 'Batería recargable', 'Manual guía', 'Piezas compatibles con bloques'],
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto415-1.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto415-2.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto415-3.webp"
+            }
+        ],
+        status: "disponible",
+        edad: ["+6", "+8"],
+        edad2: "+6",
+        categoria: "legos",
+        genero: "unisex"
+    },
+
+
+    {
+        id: 419,
+        titulo: "Guitarra Infantil con Micrófono y Gafas",
+        preciomayorista: 42900,
+        precio: 52900,
+        descripcion: ['Guitarra de 47,7 x 18 cm', 'Micrófono incluido', 'Gafas de estrella', 'Correa ajustable', 'Cable auxiliar', 'Luces y melodias'],
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto419-1.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto419-2.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto419-3.webp"
+            }
+        ],
+        status: "disponible",
+        edad: ["+3"],
+        edad2: "+3",
+        categoria: "organetas-guitarras",
+        genero: "ninas"
+    },
+    {
+        id: 412,
+        titulo: "Set de Dos Arcos de Fútbol con Balón e Inflador",
+        preciomayorista: 52900,
+        precio: 62900,
+        descripcion: ['2 arcos armables', 'Mallas incluidas', 'Balón de fútbol', 'Inflador', 'Se arma y se desarma', 'Para patio, parque o sala'],
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto412-1.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto412-2.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto412-3.webp"
+            }
+        ],
+        status: "disponible",
+        edad: ["+3", "+6"],
+        edad2: "+3",
+        categoria: "accion",
+        genero: "unisex"
+    },
+    {
+        id: 418,
+        titulo: "Pistola de Burbujas de 10 Huecos",
+        preciomayorista: 26900,
+        precio: 36900,
+        descripcion: ['10 huecos a la vez', 'Automática, solo se oprime', 'Tarro de jabón incluido', 'Batería recargable', 'Liviana', 'Para fiestas y parque'],
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto418-1.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto418-2.webp"
+            }
+        ],
+        status: "disponible",
+        edad: ["+3"],
+        edad2: "+3",
+        categoria: "accion",
+        genero: "unisex"
+    },
+    {
+        id: 421,
+        titulo: "Repuesto de Plastilina x 4 Tarros",
+        preciomayorista: 16900,
+        precio: 26900,
+        descripcion: ['4 tarros', 'Colores surtidos', 'Tapa hermética', 'Sirve para cualquier set de plastilina', 'Material no tóxico'],
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto421-1.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto421-2.webp"
+            }
+        ],
+        status: "disponible",
+        edad: ["+3"],
+        edad2: "+3",
+        categoria: "doctor-cocina",
         genero: "unisex"
     },
     {
@@ -4203,7 +4400,152 @@ const productosdb = [
         categoria: "didacticos",
         genero: "unisex"
     },
+    {
+        id: 67,
+        titulo: "Cubo Rubik 3X3 Fino",
+        preciomayorista: 6900,
+        precio: 14900,
+        descripcion: `¡Eleva el desafío con el Cubo Rubik 3x3 Fino! Este cubo de fama mundial ha sido reinventado con un material de alta calidad y diseño de vanguardia para una experiencia de resolución aún más emocionante y ágil.
 
+        El material fino proporciona un giro suave y rápido en cada movimiento, lo que te permite avanzar a través de las complejas combinaciones de colores con facilidad y destreza. Cada giro es satisfactorio y preciso, lo que agrega una capa adicional de emoción a la resolución del cubo!`,
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto67a.webp" 
+            }
+        ],
+        status: "disponible",
+        colores: "Unicolor",
+        edad: ["+6", "+8"],
+        edad2: "+6",
+        categoria: "educativo",
+        genero: "unisex"
+    },
+    {
+        id: 68,
+        titulo: "Cubo Rubik 2X2 Fino",
+        preciomayorista: 6500,
+        precio: 13900,
+        descripcion: `¡Eleva el desafío con el Cubo Rubik 2x2 Fino! Este cubo de fama mundial ha sido reinventado con un material de alta calidad y diseño de vanguardia para una experiencia de resolución aún más emocionante y ágil.
+
+        El material fino proporciona un giro suave y rápido en cada movimiento, lo que te permite avanzar a través de las complejas combinaciones de colores con facilidad y destreza. Cada giro es satisfactorio y preciso, lo que agrega una capa adicional de emoción a la resolución del cubo!`,
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto68a.webp" 
+            }
+        ],
+        status: "disponible",
+        colores: "Unicolor",
+        edad: ["+6", "+8"],
+        edad2: "+6",
+        categoria: "educativo",
+        genero: "unisex"
+    },
+    {
+        id: 267,
+        titulo: "Cubo Rubik 4x4",
+        preciomayorista: 16999,
+        precio: 29999,
+        referencia: "EQY769",
+        descripcion: ``,
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto267a.webp" 
+            },
+            {
+                tipo: "imagen",
+                url: "/producto267b.webp" 
+            }
+        ],
+        status: "disponible",
+        colores: "Unicolor",
+        edad: ["+6", "+8"],
+        edad2: "+6",
+        categoria: "educativo",
+        genero: "unisex"
+    },
+    {
+        id: 268,
+        titulo: "Cubo Rubik 5x5",
+        preciomayorista: 22900,
+        precio: 34999,
+        referencia: "EQY905",
+        descripcion: ``,
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto268a.webp" 
+            }
+        ],
+        status: "disponible",
+        colores: "Unicolor",
+        edad: ["+6", "+8"],
+        edad2: "+6",
+        categoria: "educativo",
+        genero: "unisex"
+    },
+    {
+        id: 224,
+        titulo: "Twist Juego",
+        preciomayorista: 25999,
+        precio: 34999,
+        referencia: "",
+        descripcion: ``,
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto224a.webp" 
+            }
+        ],
+        status: "disponible",
+        colores: "Unicolor",
+        edad: ["+6", "+8"],
+        edad2: "+6",
+        categoria: "educativo",
+        genero: "unisex"
+    },
+    {
+        id: 362,
+        titulo: "Orvis Hidrogel X 10.000 Unds",
+        preciomayorista: 5900,
+        precio: 7900,
+        referencia: "",
+        descripcion: `Orvis de hidrogel para lanzadoras, debes dejarlas minimo 3 horas en agua completamente sumergidas, luego las escurres y las agregas al cargador `,
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/orvishidro.webp" 
+            }
+        ],
+        status: "disponible",
+        colores: "Unicolor",
+        edad: ["+8"],
+        edad2: "+8",
+        categoria: "punteria",
+        genero: "ninos"
+    },
+    {
+        id: 402,
+        titulo: "Orvis Hidrogel Fluorescentes X 10.000 Unds",
+        preciomayorista: 5900,
+        precio: 8900,
+        referencia: "",
+        descripcion: `Orvis de hidrogel para lanzadoras, debes dejarlas minimo 3 horas en agua completamente sumergidas, luego las escurres y las agregas al cargador `,
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/orvishidro.webp" 
+            }
+        ],
+        status: "disponible",
+        colores: "Unicolor",
+        edad: ["+8"],
+        edad2: "+8",
+        categoria: "punteria",
+        genero: "ninos"
+    },
 
 ];
 

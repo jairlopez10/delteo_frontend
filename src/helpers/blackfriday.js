@@ -15,7 +15,7 @@ En los dos casos la tienda vuelve a verse exactamente como fuera de campaña.
 export const campana = {
   activo: true,
   inicio: '2026-11-15',
-  fin: '2026-11-30',        // incluido: termina a las 11:59 p.m. de ese día
+  fin: '2026-12-05',        // incluido: termina a las 11:59 p.m. de ese día
   porcentaje: 0.30,
   etiqueta: 'Black Friday',
   // Textos de la campaña, para no tenerlos repartidos por los componentes

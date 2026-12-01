@@ -59,21 +59,21 @@ export const familias = [
     nombre: 'Control remoto',
     color: '#DCEBFF',
     imagen: '/producto378f.jpg',
-    ids: [378, 379, 380, 372]
+    ids: [378, 379, 380, 372, 415]
   },
   {
     slug: 'hidrogel-y-agua',
     nombre: 'Hidrogel y agua',
     color: '#FFF1C7',
     imagen: '/producto376e.webp',
-    ids: [376, 395, 375, 371, 373, 374, 377, 401, 362]
+    ids: [376, 395, 375, 371, 373, 374, 377, 401, 362, 402]
   },
   {
     slug: 'tecnologia',
     nombre: 'Tecnología e interactivos',
     color: '#E6F6EC',
     imagen: '/producto387d.webp',
-    ids: [387, 385, 2, 381, 386]
+    ids: [387, 385, 2, 381, 386, 413, 417, 419]
   },
   {
     slug: 'calma',
@@ -87,7 +87,21 @@ export const familias = [
     nombre: 'Armables y juegos',
     color: '#FFE3D6',
     imagen: '/producto388a.webp',
-    ids: [388, 409, 382]
+    ids: [388, 409, 382, 67, 68, 267, 268, 224, 414, 416]
+  },
+  {
+    slug: 'aire-libre',
+    nombre: 'Deporte y aire libre',
+    color: '#E6F6EC',
+    imagen: '/producto410-1.webp',
+    ids: [410, 412, 418, 72]
+  },
+  {
+    slug: 'belleza-y-cocina',
+    nombre: 'Belleza y cocina',
+    color: '#FFE3D6',
+    imagen: '/producto411-1.webp',
+    ids: [411, 420, 421, 114, 77, 1, 59, 60, 63, 61, 64]
   }
 ]
 
