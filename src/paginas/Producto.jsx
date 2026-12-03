@@ -396,7 +396,7 @@ const Paginaproducto = ({ tituloUrl, tipocliente }) => {
                 <article key={destacado.titulo} className="pdp-destacado">
                   {destacado.media && (
                     destacado.media.endsWith('.mp4')
-                      ? <Videodestacado src={destacado.media} poster={destacado.media.replace(/\.mp4$/, '-poster.jpg')} />
+                      ? <Videodestacado src={destacado.media} poster={destacado.media.replace(/\.mp4$/, '-poster.webp')} />
                       : <img src={destacado.media} alt="" loading="lazy" decoding="async" />
                   )}
                   <h3>{destacado.titulo}</h3>
