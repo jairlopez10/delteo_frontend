@@ -386,6 +386,27 @@ const Paginaproducto = ({ tituloUrl, tipocliente }) => {
 
       {/* ZONA C: convencer */}
       <div className="pdp-detalles">
+        {/* "Lo que lo hace especial" va antes de "Qué incluye": primero se
+            enamoran del juguete y después miran la lista de lo que trae. */}
+        {contenido.destacados && (
+          <section className="pdp-seccion">
+            <h2 className="pdp-h2">Lo que lo hace especial</h2>
+            <div className="pdp-destacados">
+              {contenido.destacados.map(destacado => (
+                <article key={destacado.titulo} className="pdp-destacado">
+                  {destacado.media && (
+                    destacado.media.endsWith('.mp4')
+                      ? <Videodestacado src={destacado.media} poster={destacado.media.replace(/\.mp4$/, '-poster.jpg')} />
+                      : <img src={destacado.media} alt="" loading="lazy" decoding="async" />
+                  )}
+                  <h3>{destacado.titulo}</h3>
+                  <p>{destacado.texto}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
         {contenido.incluye ? (
           <section className="pdp-seccion">
             <h2 className="pdp-h2">Qué incluye</h2>
@@ -403,25 +424,6 @@ const Paginaproducto = ({ tituloUrl, tipocliente }) => {
             ) : (
               <p className="pdp-texto">{descripcionTexto}</p>
             )}
-          </section>
-        )}
-
-        {contenido.destacados && (
-          <section className="pdp-seccion">
-            <h2 className="pdp-h2">Lo que lo hace especial</h2>
-            <div className="pdp-destacados">
-              {contenido.destacados.map(destacado => (
-                <article key={destacado.titulo} className="pdp-destacado">
-                  {destacado.media && (
-                    destacado.media.endsWith('.mp4')
-                      ? <Videodestacado src={destacado.media} poster={destacado.media.replace(/\.mp4$/, '-poster.jpg')} />
-                      : <img src={destacado.media} alt="" loading="lazy" decoding="async" />
-                  )}
-                  <h3>{destacado.titulo}</h3>
-                  <p>{destacado.texto}</p>
-                </article>
-              ))}
-            </div>
           </section>
         )}
 
