@@ -1,18 +1,34 @@
-// Reglas del estimador de entrega de la PDP (Fase 5).
-// ⚠️ VALORES PROVISIONALES: confirmar hora de corte, sábados y ciudades principales antes de publicar.
+// Reglas de entrega que se muestran en la ficha y en el checkout.
+// ⚠️ PROVISIONAL: confirmar si Inter Rapidísimo entrega los sábados.
 
 export const configEntrega = {
-  horaCorte: 14, // 2 p.m. hora Colombia. PROVISIONAL
+  // Corte para la entrega del mismo día en Bogotá y la sabana: 11:30 a.m. hora Colombia.
+  horaCorte: 11.5,
   sabadosHabiles: false, // ¿Inter Rapidísimo despacha/entrega los sábados? PROVISIONAL
-  // Días hábiles después del despacho. Se muestra el final del rango (promesa conservadora).
+  // Días hábiles contados desde el día del pedido.
+  // En la sabana son 0: con el corte decide si entra hoy o el siguiente día hábil.
   diasPorZona: {
-    bogota: 1,
-    principal: 3, // rango real 2–3
-    nacional: 5 // rango real 4–5
+    bogota: 0, // Bogotá y la sabana: mismo día antes de las 11:30 a.m.
+    principal: 3, // Cali, Medellín, demás capitales y todo Cundinamarca
+    nacional: 5 // lo más lejano de Bogotá
   }
 }
 
-// PROVISIONAL: lista de ciudades que llegan en 2–3 días hábiles
+// Bogotá y los municipios de la sabana donde entregamos el mismo día (código DANE,
+// no el nombre: hay dos Mosquera en el país, el de Cundinamarca y el de Nariño).
+const codigosSabana = new Set([
+  '11001', // Bogotá
+  '25126', // Cajicá
+  '25175', // Chía
+  '25214', // Cota
+  '25269', // Facatativá
+  '25286', // Funza
+  '25430', // Madrid
+  '25473', // Mosquera
+  '25754' // Soacha
+])
+
+// Ciudades que se ofrecen en el selector rápido de la ficha
 export const ciudadesEntrega = [
   { codigo: '11001', nombre: 'Bogotá', departamento: 'Cundinamarca', zona: 'bogota' },
   { codigo: '05001', nombre: 'Medellín', departamento: 'Antioquia', zona: 'principal' },
@@ -34,9 +50,14 @@ export const ciudadesEntrega = [
 
 export const otraCiudad = { nombre: 'Otra ciudad o municipio', departamento: '', zona: 'nacional' }
 
-// Zona de entrega de un municipio según su código DANE (DIVIPOLA)
-export const zonaPorCodigo = (codigo) =>
-  ciudadesEntrega.find(ciudad => ciudad.codigo === codigo)?.zona || 'nacional'
+// Zona de entrega de un municipio según su código DANE (DIVIPOLA).
+// Cundinamarca entero entra en 'principal' porque son los pueblos cercanos a Bogotá:
+// su código empieza por 25, igual que los de la sabana, que ya salieron antes.
+export const zonaPorCodigo = (codigo) => {
+  if (codigosSabana.has(codigo)) return 'bogota'
+  if (codigo?.startsWith('25')) return 'principal'
+  return ciudadesEntrega.find(ciudad => ciudad.codigo === codigo)?.zona || 'nacional'
+}
 
 // Festivos de Colombia (fecha en que se descansa). Revisar cada año.
 const festivos = new Set([
@@ -73,20 +94,33 @@ export const formatearFecha = (fecha) =>
   `${DIAS[fecha.getUTCDay()]} ${fecha.getUTCDate()} ${MESES[fecha.getUTCMonth()]}`
 
 export const formatearHora = (hora) => {
-  const h12 = hora % 12 === 0 ? 12 : hora % 12
-  return `${h12} ${hora < 12 ? 'a.m.' : 'p.m.'}`
+  const enteras = Math.floor(hora)
+  const minutos = Math.round((hora - enteras) * 60)
+  const h12 = enteras % 12 === 0 ? 12 : enteras % 12
+  const reloj = minutos ? `${h12}:${String(minutos).padStart(2, '0')}` : `${h12}`
+  return `${reloj} ${enteras < 12 ? 'a.m.' : 'p.m.'}`
 }
 
 export const calcularEntrega = (ciudad, ahora = new Date()) => {
   const local = ahoraColombia(ahora)
   const hoy = new Date(Date.UTC(local.getUTCFullYear(), local.getUTCMonth(), local.getUTCDate()))
-  const despachaHoy = esHabil(hoy) && local.getUTCHours() < configEntrega.horaCorte
-  let fecha = despachaHoy ? hoy : siguienteHabil(hoy)
   const dias = configEntrega.diasPorZona[ciudad.zona] ?? configEntrega.diasPorZona.nacional
+
+  // Bogotá y la sabana: hoy mismo si el pedido entra antes del corte en día hábil,
+  // si no el siguiente día hábil. La hora solo manda aquí.
+  if (dias === 0) {
+    const horaLocal = local.getUTCHours() + local.getUTCMinutes() / 60
+    const aTiempo = esHabil(hoy) && horaLocal < configEntrega.horaCorte
+    return { fecha: aTiempo ? hoy : siguienteHabil(hoy), despachaHoy: aTiempo, esRango: false }
+  }
+
+  // Resto del país: la promesa se cuenta en días hábiles desde el día del pedido,
+  // sin depender de la hora, por eso despachaHoy va en false y no sale el aviso del corte.
+  let fecha = hoy
   for (let i = 0; i < dias; i++) {
     fecha = siguienteHabil(fecha)
   }
-  return { fecha, despachaHoy, esRango: ciudad.zona !== 'bogota' }
+  return { fecha, despachaHoy: false, esRango: true }
 }
 
 export const leerCiudadGuardada = () => {
