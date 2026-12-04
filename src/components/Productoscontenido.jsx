@@ -722,9 +722,9 @@ const productoscontenido = {
     nombre: 'Velociraptor a control remoto con vapor',
     subtitulo: 'Camina, ruge y lanza vapor de agua por la boca.',
     destacados: [
-      { titulo: 'Lanza vapor por la boca', texto: 'El vapor de agua simula fuego.', media: '/dinocontrol2.mp4' },
-      { titulo: 'Controla cada movimiento', texto: 'Desde el control: camina hacia adelante y atrás, ruge y lanza vapor.', media: '/dinocontrol1.mp4' },
-      { titulo: 'Hasta 2 horas de juego', texto: 'Batería recargable, sin pilas desechables.', media: '/dinocontrol3.mp4' }
+      { titulo: 'Lanza vapor por la boca', texto: 'El vapor de agua simula fuego.', media: '/clip380-vapor.mp4' },
+      { titulo: 'Controla cada movimiento', texto: 'Desde el control: camina hacia adelante y atrás, ruge y lanza vapor.', media: '/clip380-control.mp4' },
+      { titulo: 'Hasta 2 horas de juego', texto: 'Batería recargable, sin pilas desechables.', media: '/clip380-juego.mp4' }
     ],
     incluye: ['Velociraptor', 'Control remoto', 'Batería recargable', 'Lanzador de vapor de agua', 'Cargador USB', 'Dispensador de agua']
   },
