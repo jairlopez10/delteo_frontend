@@ -304,24 +304,24 @@ const productosdb = [
         id: 380,
         titulo: "Velociraptor Dinosaurio a Control y Vapor",
         preciomayorista: 74900,
-        precio: 79900,
+        precio: 67900,
         descripcion: '',
         imagenes: [
             {
                 tipo: "imagen",
-                url: "/producto380b.webp"
+                url: "/producto380-dino1.webp"
             },
             {
                 tipo: "imagen",
-                url: "/producto380a.webp"
+                url: "/producto380-dino2.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto380-medidas.webp"
             },
             {
                 tipo: "video",
                 url: "/producto380c.mp4"
-            },
-            {
-                tipo: "imagen",
-                url: "/producto380d.webp"
             }
         ],
         // El carrusel sale en este orden tal cual. Sin esta bandera la galeria
@@ -329,8 +329,8 @@ const productosdb = [
         ordenfijo: true,
         status: "disponible",
         colores: "Unicolor",
-        edad: ["+8"],
-        edad2: "+8",
+        edad: ["+6"],
+        edad2: "+6",
         categoria: "punteria",
         genero: "unisex"
     },
