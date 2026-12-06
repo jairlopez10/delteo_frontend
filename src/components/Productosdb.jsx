@@ -45,7 +45,10 @@ const productosdb = [
             },
             {
                 id: 399,
-                texto: "Delfin"
+                texto: "Delfin",
+                // Variante agotada: el boton sale marcado y no se puede elegir.
+                // Para volver a venderla, borra esta linea.
+                status: "NoStock"
             }
         ],
         edad: ["+8"],
@@ -93,17 +96,11 @@ const productosdb = [
             },
             {
                 id: 408,
-                texto: "Blanco",
-                // Variante agotada: el boton sale marcado y no se puede elegir.
-                // Para volver a venderla, borra esta linea.
-                status: "NoStock"
+                texto: "Blanco"
             },
             {
                 id: 406,
-                texto: "Blanco con Negro",
-                // Variante agotada: el boton sale marcado y no se puede elegir.
-                // Para volver a venderla, borra esta linea.
-                status: "NoStock"
+                texto: "Blanco con Negro"
             }
             ],
         edad: ["+3"],
