@@ -12,6 +12,9 @@ Para desactivar un cupón, quítalo de esta lista (y de la del backend).
 
   tipo 'monto'  → descuenta `valor` pesos del total
   tipo 'regalo' → no cambia el precio: suma `regalo` al pedido como producto gratis
+
+En un cupón de regalo, `idregalo` es el id del producto en Productosdb: de ahí sale
+la foto que se ve en “Tu pedido”. Sin `idregalo` el regalo sale con un icono.
 */
 
 export const CUPONES = [
@@ -21,6 +24,13 @@ export const CUPONES = [
         // Producto que se despacha gratis con el pedido. Va en el texto que recibe el Sheet.
         regalo: 'Juego Basta',
         mensaje: 'Te llega el Juego Basta gratis con tu pedido.'
+    },
+    {
+        codigo: 'PISTAGUA26',
+        tipo: 'regalo',
+        regalo: 'Pistola de Agua Recargable',
+        idregalo: 371,
+        mensaje: 'Te llega la Pistola de Agua gratis con tu pedido.'
     },
     {
         codigo: 'COMUNI26',
@@ -43,6 +53,9 @@ export const descuentoCupon = cupon => (cupon?.tipo === 'monto' ? cupon.valor : 
 
 // Nombre del producto gratis que acompaña al pedido, si el cupón regala algo
 export const regaloCupon = cupon => (cupon?.tipo === 'regalo' ? cupon.regalo : null)
+
+// Producto del catálogo que hace de regalo, para mostrar su foto. Puede no haberlo.
+export const idRegaloCupon = cupon => (cupon?.tipo === 'regalo' ? cupon.idregalo ?? null : null)
 
 // Línea del regalo para el texto del pedido (Sheet y WhatsApp)
 export const textoRegalo = (regalo, codigo) => `+ ${regalo} (gratis, cupón ${codigo})`

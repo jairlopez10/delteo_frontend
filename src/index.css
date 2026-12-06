@@ -5405,3 +5405,28 @@ footer.pie {
   border-radius: 999px;
   white-space: nowrap;
 }
+
+/* Regalo de un cupón dentro de “Tu pedido”: se ve como un producto, pero no se edita */
+.chk-regalo-icono {
+  display: grid;
+  place-items: center;
+  color: var(--menta);
+}
+
+.chk-regalo-icono svg {
+  width: 26px;
+  height: 26px;
+}
+
+.chk .chk-regalo-nota {
+  margin-top: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--menta);
+}
+
+.chk .chk-regalo-precio {
+  color: var(--menta);
+  font-size: 15px;
+  letter-spacing: .02em;
+}

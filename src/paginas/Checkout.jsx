@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import axios from 'axios';
 import Itemcheckout from "../components/Itemcheckout";
+import Itemregalo from "../components/Itemregalo";
 import Selectormunicipio from "../components/Selectormunicipio";
 import Icono from "../components/Icono";
 import { calcularEntrega, ciudadesEntrega, formatearFecha, guardarCiudad, leerCiudadGuardada } from "../helpers/entregas";
@@ -11,7 +12,7 @@ import { descuentoPrepago, guardarPagoPendiente, itemsParaBackend, leerPedidoId,
 import { datosMeta, eventIdPurchase, itemsDesdeCarrito, leerAtribucion, marcarOcurrido, track, yaOcurrio } from "../helpers/analytics";
 import useBlackfriday from "../hooks/useBlackfriday";
 import { precioAntes, textoPorcentaje } from "../helpers/blackfriday";
-import { buscarCupon, descuentoCupon, leerCuponDelEnlace, olvidarCuponDelEnlace, regaloCupon, textoRegalo } from "../helpers/cupones";
+import { buscarCupon, descuentoCupon, idRegaloCupon, leerCuponDelEnlace, olvidarCuponDelEnlace, regaloCupon, textoRegalo } from "../helpers/cupones";
 
 const PEDIDO_MINIMO = 44900
 const CLAVE_BORRADOR = 'delteo_checkout_borrador'
@@ -131,6 +132,8 @@ const Checkout = () => {
     const precioNormal = carrito.reduce((acumulado, item) => acumulado + item.cantidad * precioAntes(item.precio), 0)
     const descuentoBf = blackfriday.activo ? precioNormal - subtotal : 0
     const unidades = carrito.reduce((acumulado, item) => acumulado + Number(item.cantidad), 0)
+    // El regalo se ve en la lista del pedido, así que también cuenta en la cabecera
+    const productosMostrados = unidades + (regalo ? 1 : 0)
     const errores = validar(datos, municipio)
     const errorVisible = campo => (intentoEnvio || tocados[campo]) ? errores[campo] : undefined
     const entrega = municipio ? calcularEntrega(municipio) : null
@@ -504,7 +507,7 @@ const Checkout = () => {
             <section className="chk-card chk-resumen" aria-labelledby="chk-titulo">
                 <div className="chk-card-cabecera">
                     <h1 id="chk-titulo" className="chk-h2">Tu pedido</h1>
-                    <span>{unidades} {unidades === 1 ? 'producto' : 'productos'}</span>
+                    <span>{productosMostrados} {productosMostrados === 1 ? 'producto' : 'productos'}</span>
                 </div>
                 <ul className="chk-items">
                     {carrito.map(item => (
@@ -515,6 +518,9 @@ const Checkout = () => {
                             setCarritoMostrar={setCarrito}
                         />
                     ))}
+                    {regalo && (
+                        <Itemregalo nombre={regalo} codigo={cupon.codigo} idregalo={idRegaloCupon(cupon)} />
+                    )}
                 </ul>
             </section>
 
@@ -692,12 +698,10 @@ const Checkout = () => {
                         <span className="chk-rojo">− {formatoPrecio(descuento)}</span>
                     </div>
                 )}
-                {cupon && (
+                {descuentoDelCupon > 0 && (
                     <div className="chk-fila">
                         <span>Cupón {cupon.codigo}</span>
-                        {descuentoDelCupon > 0
-                            ? <span className="chk-rojo">− {formatoPrecio(descuentoDelCupon)}</span>
-                            : <span className="chk-verde">{regalo} gratis</span>}
+                        <span className="chk-rojo">− {formatoPrecio(descuentoDelCupon)}</span>
                     </div>
                 )}
                 <div className="chk-fila"><span>Envío</span><span className="chk-verde">Gratis</span></div>
