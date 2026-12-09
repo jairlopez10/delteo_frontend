@@ -301,7 +301,7 @@ const productosdb = [
         id: 380,
         titulo: "Velociraptor Dinosaurio a Control y Vapor",
         preciomayorista: 74900,
-        precio: 67900,
+        precio: 74900,
         descripcion: '',
         imagenes: [
             {
@@ -448,7 +448,7 @@ const productosdb = [
         id: 395,
         titulo: "MP5 Hidrogel Recargable con Luz y Humo",
         preciomayorista: 89900,
-        precio: 67900,
+        precio: 74900,
         descripcion: ['Luz en el cañon', 'Humo en el cañon', 'Proveedor granada','Lanzadora', 'Bateria recargable', 'Cargador USB', 'Duracion bateria: 2h'],
         imagenes: [
             {
