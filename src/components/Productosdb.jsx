@@ -3644,6 +3644,37 @@ const productosdb = [
         genero: "ninas"
     },
     {
+        id: 426,
+        titulo: "Vector Hidrogel Recargable con Luz y Humo",
+        preciomayorista: 89900,
+        precio: 74900,
+        descripcion: ['Luz en el cañon', 'Humo en el cañon', 'Proveedor granada', 'Lanzadora', 'Laser', 'Bateria recargable', 'Cargador USB'],
+        imagenes: [
+            {
+                tipo: "imagen",
+                url: "/producto426-1.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto426-2.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto426-medidas.webp"
+            },
+            {
+                tipo: "imagen",
+                url: "/producto426-3.webp"
+            }
+        ],
+        status: "disponible",
+        colores: "Rojo",
+        edad: ["+8"],
+        edad2: "+8",
+        categoria: "punteria",
+        genero: "ninos"
+    },
+    {
         id: 410,
         titulo: "Set de Pádel para Niños, 2 Raquetas y 2 Pelotas",
         preciomayorista: 36900,

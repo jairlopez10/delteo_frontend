@@ -66,7 +66,7 @@ export const familias = [
     nombre: 'Hidrogel y agua',
     color: '#FFF1C7',
     imagen: '/producto376e.webp',
-    ids: [376, 395, 375, 371, 373, 374, 377, 401, 362, 402]
+    ids: [376, 395, 426, 375, 371, 373, 374, 377, 401, 362, 402]
   },
   {
     slug: 'tecnologia',
