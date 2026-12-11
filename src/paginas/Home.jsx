@@ -10,6 +10,7 @@ import { itemDesdeProducto, track } from "../helpers/analytics"
 import { WHATSAPP_DELTEO } from "../helpers/pedido"
 import useBlackfriday from "../hooks/useBlackfriday"
 import { campana, precioAntes, textoPorcentaje } from "../helpers/blackfriday"
+import { descuentoDelJuguete } from "../helpers/cupones"
 
 const LISTA = { item_list_id: 'mas_pedidos', item_list_name: 'Los más pedidos' }
 const envio = { pequeno: 10000, grande: 20000 }
@@ -60,7 +61,7 @@ const Heromedia = () => {
 
 const Home = () => {
 
-  const { setpagina } = usePagina()
+  const { setpagina, cupon } = usePagina()
   const blackfriday = useBlackfriday()
   const carruselRef = useRef(null)
 
@@ -127,6 +128,8 @@ const Home = () => {
           {destacados.map((producto, i) => {
             const edad = producto.edad2?.replace(/\D/g, '')
             const precio = precioConEnvio(producto.precio)
+            // Con el cupón familiar la tarjeta muestra el precio ya rebajado
+            const rebajaCupon = descuentoDelJuguete(cupon, precio)
             return (
               <Link
                 key={producto.id}
@@ -142,8 +145,10 @@ const Home = () => {
                   <p className="pdp-card-nombre">{productoscontenido[producto.id]?.nombre || producto.titulo}</p>
                   {edad && <span className="pdp-chip-edad">{edad}+ años</span>}
                   <p className="pdp-card-precio">
-                    {formatoPrecio(precio)}
-                    {blackfriday.activo && <s className="card-antes">{formatoPrecio(precioAntes(precio))}</s>}
+                    {formatoPrecio(precio - rebajaCupon)}
+                    {rebajaCupon > 0
+                      ? <s className="card-antes">{formatoPrecio(precio)}</s>
+                      : blackfriday.activo && <s className="card-antes">{formatoPrecio(precioAntes(precio))}</s>}
                   </p>
                 </div>
               </Link>

@@ -15,6 +15,7 @@ import Bumporvis from "../components/Bumporvis"
 import { datosMeta, itemDesdeProducto, track } from "../helpers/analytics"
 import useBlackfriday from "../hooks/useBlackfriday"
 import { campana, precioAntes, textoPorcentaje } from "../helpers/blackfriday"
+import { descuentoDelJuguete } from "../helpers/cupones"
 
 const envio = {
   pequeno: 10000,
@@ -56,7 +57,7 @@ const Producto = () => {
 
 const Paginaproducto = ({ tituloUrl, tipocliente }) => {
 
-  const { setpagina, setContador } = usePagina()
+  const { setpagina, setContador, cupon } = usePagina()
   const navigate = useNavigate()
   const blackfriday = useBlackfriday()
 
@@ -124,7 +125,14 @@ const Paginaproducto = ({ tituloUrl, tipocliente }) => {
   }
 
   const precioConEnvio = producto.precio >= 20000 ? producto.precio + envio.grande : producto.precio + envio.pequeno
-  const precioVisible = esMayorista ? producto.preciomayorista : precioConEnvio
+  /*
+  Cupón familiar: la ficha muestra el precio ya rebajado y tacha el de siempre.
+  Al carrito sigue yendo el precio normal (precioConEnvio): el descuento del cupón se
+  suma en el checkout y lo vuelve a calcular el backend, que es el que cobra.
+  */
+  const rebajaCupon = esMayorista ? 0 : descuentoDelJuguete(cupon, precioConEnvio)
+  const precioConCuponPdp = precioConEnvio - rebajaCupon
+  const precioVisible = esMayorista ? producto.preciomayorista : precioConCuponPdp
   const edad = producto.edad2?.replace(/\D/g, '')
   const badges = (contenido.badges || []).filter(badge => etiquetasBadge[badge]).slice(0, 2)
   /*
@@ -302,8 +310,13 @@ const Paginaproducto = ({ tituloUrl, tipocliente }) => {
               </>
             ) : (
               <>
-                <p className="pdp-precio-actual">{formatoPrecio(precioConEnvio)}</p>
-                {bfActivo ? (
+                <p className="pdp-precio-actual">{formatoPrecio(precioConCuponPdp)}</p>
+                {rebajaCupon > 0 ? (
+                  <>
+                    <s className="pdp-precio-anterior">{formatoPrecio(precioConEnvio)}</s>
+                    <span className="pdp-verde pdp-linea-llena">Envío GRATIS</span>
+                  </>
+                ) : bfActivo ? (
                   <>
                     <s className="pdp-precio-anterior">{formatoPrecio(antesBf)}</s>
                     <span className="pdp-pct">{textoPorcentaje}</span>
@@ -473,7 +486,9 @@ const Paginaproducto = ({ tituloUrl, tipocliente }) => {
         <div className="pdp-sticky-precio">
           <span className="pdp-sticky-linea">
             <strong>{formatoPrecio(precioVisible)}</strong>
-            {bfActivo && (
+            {rebajaCupon > 0 ? (
+              <s>{formatoPrecio(precioConEnvio)}</s>
+            ) : bfActivo && (
               <>
                 <s>{formatoPrecio(antesBf)}</s>
                 <span className="pdp-pct">{textoPorcentaje}</span>

@@ -4,13 +4,14 @@ import { itemDesdeProducto, track } from "../helpers/analytics";
 import useBlackfriday from "../hooks/useBlackfriday";
 import { imagenPrincipal } from "../helpers/imagenes"
 import { precioAntes, textoPorcentaje } from "../helpers/blackfriday";
+import { descuentoDelJuguete } from "../helpers/cupones";
 
 // lista e indice: solo los listados que se miden (el catálogo mayorista no los pasa)
 const Productocard = ({producto, lista, indice}) => {
 
     const {titulo, precio, preciomayorista, edad2} = producto;
 
-    const { pagina } = usePagina();
+    const { pagina, cupon } = usePagina();
     const blackfriday = useBlackfriday();
     let tipocliente;
     let precioshow
@@ -33,6 +34,15 @@ const Productocard = ({producto, lista, indice}) => {
       tipocliente = "d"
     }
      
+    /*
+    Cupón familiar: baja el precio de cada juguete, así que la tarjeta ya lo muestra
+    con el descuento y tacha el precio de siempre. El mayorista queda fuera, igual
+    que las campañas y los badges.
+    */
+    const rebajaCupon = tipocliente === "d" ? descuentoDelJuguete(cupon, precioshow) : 0
+    const precioSinCupon = precioshow
+    precioshow = precioshow - rebajaCupon
+
     const navegar = useNavigate();
 
     //Reemplaza el espacio por un - para que la url se pueda compartir
@@ -61,7 +71,9 @@ const Productocard = ({producto, lista, indice}) => {
                 <p className="titulo cursor-pointer hover:underline" >{titulo}</p>
                 {edad2 && tipocliente === "d" && <span className="card-edad">{edad2.replace(/\D/g, '')}+ años</span>}
                 <p className="precio cursor-pointer" >{tipocliente === "d" ? "" : "Precio Mayorista:"} <span className={`${tipocliente === "d" ? "" : "preciocard"}`}>{`$${precioshow.toLocaleString('es-CO')}`}</span>
-                  {blackfriday.activo && tipocliente === "d" && (
+                  {rebajaCupon > 0 ? (
+                    <s className="card-antes">{`$${precioSinCupon.toLocaleString('es-CO')}`}</s>
+                  ) : blackfriday.activo && tipocliente === "d" && (
                     <s className="card-antes">{`$${precioAntes(precioshow).toLocaleString('es-CO')}`}</s>
                   )}
                 </p>

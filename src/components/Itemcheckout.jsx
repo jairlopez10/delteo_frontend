@@ -1,6 +1,8 @@
 import { itemDesdeCarrito, track } from "../helpers/analytics"
 import useBlackfriday from "../hooks/useBlackfriday"
 import { precioAntes, textoPorcentaje } from "../helpers/blackfriday"
+import { descuentoDelJuguete } from "../helpers/cupones"
+import usePagina from "../hooks/usePagina"
 
 // Solo GA4: en Meta, AddToCart queda para la intención de compra en la página de producto
 const reportarCambio = (evento, item, unidades) => {
@@ -12,6 +14,14 @@ const Itemcheckout = ({item, carritomostrar, setCarritoMostrar}) => {
 
     const { id, nombre, imagen, cantidad, precio } = item
     const blackfriday = useBlackfriday()
+    const { cupon } = usePagina()
+
+    /*
+    El carrito guarda el precio normal. Si hay cupón familiar, la fila muestra el
+    precio ya rebajado y tacha el de siempre, para que cuadre con lo que vio afuera.
+    */
+    const rebajaCupon = descuentoDelJuguete(cupon, precio)
+    const precioFila = (precio - rebajaCupon) * cantidad
 
     const eliminaritem = () => {
         const nuevocarrito = carritomostrar.filter(item => item.id !== id)
@@ -45,8 +55,10 @@ const Itemcheckout = ({item, carritomostrar, setCarritoMostrar}) => {
             </div>
         </div>
         <p className="chk-item-precio">
-            {`$${(precio*cantidad).toLocaleString('es-CO', { maximumFractionDigits: 0 })}`}
-            {blackfriday.activo && (
+            {`$${precioFila.toLocaleString('es-CO', { maximumFractionDigits: 0 })}`}
+            {rebajaCupon > 0 ? (
+                <s>{`$${(precio*cantidad).toLocaleString('es-CO')}`}</s>
+            ) : blackfriday.activo && (
                 <s>{`$${(precioAntes(precio)*cantidad).toLocaleString('es-CO')}`}</s>
             )}
         </p>
