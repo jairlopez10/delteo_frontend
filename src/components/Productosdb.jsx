@@ -192,7 +192,7 @@ const productosdb = [
         id: 381,
         titulo: "Computador con Pantalla y Mousee",
         preciomayorista: 34900,
-        precio: 59900,
+        precio: 64900,
         descripcion: ``,
         imagenes: [
             {
