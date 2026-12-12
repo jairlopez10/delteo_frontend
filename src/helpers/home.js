@@ -46,7 +46,7 @@ LOS MÁS PEDIDOS
 Orden manual: el primero de la lista es el primero que se ve.
 ⚠️ Ajusta este orden con tus ventas reales antes de publicar.
 */
-export const masPedidos = [378, 376, 372, 380, 379, 387]
+export const masPedidos = [378, 376, 372, 380, 379, 387, 381]
 
 /*
 FAMILIAS (¿qué tipo de juguete?)
