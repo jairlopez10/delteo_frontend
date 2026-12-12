@@ -100,7 +100,8 @@ const productosdb = [
             },
             {
                 id: 406,
-                texto: "Blanco con Negro"
+                texto: "Blanco con Negro",
+                status: "NoStock"
             }
             ],
         edad: ["+3"],
@@ -324,7 +325,7 @@ const productosdb = [
         // El carrusel sale en este orden tal cual. Sin esta bandera la galeria
         // sube el video al primer puesto, como en el resto del catalogo.
         ordenfijo: true,
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+6"],
         edad2: "+6",
@@ -620,7 +621,7 @@ const productosdb = [
             }
             
         ],
-        status: "disponible",
+        status: "No Stock",
         colores: "Unicolor",
         edad: ["+8"],
         edad2: "+8",
