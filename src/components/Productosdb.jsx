@@ -92,7 +92,8 @@ const productosdb = [
         colores: [
             {
                 id: 407,
-                texto: "Cafe"
+                texto: "Cafe",
+                status: "NoStock"
             },
             {
                 id: 408,
