@@ -1,3 +1,5 @@
+import { COBERTURA_LIMITADA, ZONAS_TEXTO } from "./entregas"
+
 /*
 Configuración de la página de inicio (Fase 4). Todo lo editable vive aquí:
 cambiar la home es cambiar estos datos, no el JSX.
@@ -145,7 +147,9 @@ export const razones = [
 export const preguntas = [
   {
     pregunta: '¿Cuánto tarda en llegar?',
-    respuesta: 'Enviamos con Inter Rapidísimo a toda Colombia. En Bogotá suele llegar al día hábil siguiente y al resto del país entre 2 y 5 días hábiles. En cada producto puedes elegir tu ciudad y ver la fecha estimada.'
+    respuesta: COBERTURA_LIMITADA
+      ? `Las transportadoras están congestionadas por la temporada, así que esta semana solo entregamos en ${ZONAS_TEXTO}. Si pides antes de las 11:30 a.m. llega hoy mismo; después, el siguiente día hábil. Volvemos al resto del país apenas se normalice.`
+      : 'Enviamos con Inter Rapidísimo a toda Colombia. En Bogotá suele llegar al día hábil siguiente y al resto del país entre 2 y 5 días hábiles. En cada producto puedes elegir tu ciudad y ver la fecha estimada.'
   },
   {
     pregunta: '¿Cómo pago?',
@@ -157,6 +161,8 @@ export const preguntas = [
   },
   {
     pregunta: '¿Envían a mi ciudad?',
-    respuesta: 'Sí, enviamos a toda Colombia y el envío es gratis. En la página de cada juguete puedes buscar tu municipio y ver cuándo llegaría.'
+    respuesta: COBERTURA_LIMITADA
+      ? `El envío es gratis, pero por ahora solo llegamos a ${ZONAS_TEXTO}: fuera de esas zonas las transportadoras están demoradas y no queremos prometerte una fecha que no se cumpla.`
+      : 'Sí, enviamos a toda Colombia y el envío es gratis. En la página de cada juguete puedes buscar tu municipio y ver cuándo llegaría.'
   }
 ]

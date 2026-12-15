@@ -1,5 +1,6 @@
 import { Link, useNavigate } from "react-router-dom"
 import { useEffect, useState } from "react";
+import { COBERTURA_TEXTO } from "../helpers/entregas"
 import usePagina from "../hooks/usePagina"
 import useBlackfriday from "../hooks/useBlackfriday"
 import { campana } from "../helpers/blackfriday"
@@ -10,7 +11,7 @@ const Header = () => {
     const [menu, setmenu] = useState(false);
     const blackfriday = useBlackfriday();
     // Un solo mensaje fijo: el descuento permanente de "toda la tienda" ya no existe
-    const ANUNCIO = 'Envío gratis a toda Colombia · Pagas al recibir'
+    const ANUNCIO = `Envío gratis en ${COBERTURA_TEXTO} · Pagas al recibir`
     // En la página de producto no hay barra de anuncio y el header se esconde al bajar
     const esPaginaProducto = ['producto', 'mayoristaproducto'].includes(pagina)
     // En el checkout el header solo tiene volver, logo y "Compra segura"

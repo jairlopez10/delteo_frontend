@@ -1,7 +1,7 @@
 // Municipios de Colombia (DANE DIVIPOLA) para el campo de ciudad del checkout.
 // Se carga con import() desde el checkout para no sumar peso al resto del sitio.
 import datos from "./municipios.json"
-import { ciudadesEntrega, zonaPorCodigo } from "./entregas"
+import { ciudadesOfrecidas, hayCobertura, zonaPorCodigo } from "./entregas"
 
 const normalizar = (texto) => texto
   .normalize('NFD')
@@ -19,6 +19,10 @@ export const municipios = datos.municipios.map(([codigo, nombre, indiceDepartame
     nombre,
     departamento,
     zona: zonaPorCodigo(codigo),
+    // Si hoy se le puede vender o no. Se buscan todos igual: alguien de Medellín
+    // tiene que poder encontrar su municipio y leer que no hay cobertura, en vez
+    // de creer que lo escribió mal.
+    cubierto: hayCobertura(codigo),
     // Texto que se guarda en el pedido: "Medellín, Antioquia"
     etiqueta: esBogota ? nombre : `${nombre}, ${departamento}`,
     busqueda: normalizar(`${nombre} ${esBogota ? '' : departamento}`)
@@ -29,8 +33,8 @@ const porCodigo = new Map(municipios.map(municipio => [municipio.codigo, municip
 
 export const municipioPorCodigo = (codigo) => porCodigo.get(codigo) || null
 
-// Sugerencias al enfocar el campo vacío: las ciudades con entrega más rápida
-export const municipiosDestacados = ciudadesEntrega
+// Sugerencias al enfocar el campo vacío: las zonas a las que sí se entrega
+export const municipiosDestacados = ciudadesOfrecidas
   .map(ciudad => porCodigo.get(ciudad.codigo))
   .filter(Boolean)
 
@@ -53,6 +57,8 @@ export const buscarMunicipios = (texto, limite = 8) => {
     })
     .filter(item => item.puntaje >= 0)
     .sort((a, b) =>
+      // Los que sí reciben pedidos van primero, para que no haya que bajar a buscarlos
+      Number(b.municipio.cubierto) - Number(a.municipio.cubierto) ||
       a.puntaje - b.puntaje ||
       prioridadZona[a.municipio.zona] - prioridadZona[b.municipio.zona] ||
       a.municipio.nombre.localeCompare(b.municipio.nombre, 'es')

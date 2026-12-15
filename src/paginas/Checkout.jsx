@@ -6,7 +6,7 @@ import Itemcheckout from "../components/Itemcheckout";
 import Itemregalo from "../components/Itemregalo";
 import Selectormunicipio from "../components/Selectormunicipio";
 import Icono from "../components/Icono";
-import { calcularEntrega, ciudadesEntrega, formatearFecha, guardarCiudad, leerCiudadGuardada } from "../helpers/entregas";
+import { calcularEntrega, ciudadesEntrega, formatearFecha, guardarCiudad, hayCobertura, leerCiudadGuardada, ZONAS_TEXTO } from "../helpers/entregas";
 import { enlaceWhatsapp, formatoCelular, formatoPrecio, guardarUltimoPedido, textoPedido } from "../helpers/pedido";
 import { descuentoPrepago, guardarPagoPendiente, itemsParaBackend, leerPedidoId, METODO_CONTRAENTREGA, METODO_WOMPI, olvidarPedidoId, PORCENTAJE_PREPAGO } from "../helpers/pagos";
 import { datosMeta, eventIdPurchase, itemsDesdeCarrito, leerAtribucion, marcarOcurrido, track, yaOcurrio } from "../helpers/analytics";
@@ -37,6 +37,11 @@ const validar = (datos, municipio) => {
     else if (!/^3\d{9}$/.test(telefono)) errores.telefono = 'El celular debe tener 10 dígitos y empezar por 3.'
     if (datos.nombre.trim().split(/\s+/).filter(Boolean).length < 2) errores.nombre = 'Escribe tu nombre y apellido.'
     if (!municipio) errores.ciudad = 'Elige tu ciudad o municipio de la lista.'
+    // Última puerta de la cobertura: aquí se frena un borrador viejo o una ciudad que
+    // quedó guardada en la ficha antes de la restricción, no solo lo que se escriba hoy.
+    else if (!hayCobertura(municipio.codigo)) {
+        errores.ciudad = `Por ahora solo entregamos en ${ZONAS_TEXTO}. Las transportadoras están congestionadas y fuera de esas zonas no llegaríamos a tiempo.`
+    }
     const direccion = datos.direccion.trim()
     if (direccion.length < 8 || !/\d/.test(direccion)) errores.direccion = 'Escribe la dirección completa, por ejemplo: Calle 23 # 23-11.'
     if (!/^\d{6,10}$/.test(soloDigitos(datos.cedula))) errores.cedula = 'Escribe la cédula de quien recibe: solo números, de 6 a 10 dígitos.'
@@ -171,7 +176,12 @@ const Checkout = () => {
         import("../helpers/municipios").then(modulo => {
             setBuscador(() => modulo.buscarMunicipios)
             if (codigoInicial) {
-                setMunicipio(actual => actual || modulo.municipioPorCodigo(codigoInicial))
+                const inicial = modulo.municipioPorCodigo(codigoInicial)
+                // Si la ciudad guardada ya no tiene cobertura, el campo arranca vacío:
+                // es más claro que precargarla y recibirla con un error encima.
+                if (inicial && hayCobertura(inicial.codigo)) {
+                    setMunicipio(actual => actual || inicial)
+                }
             }
         })
         // Solo al montar

@@ -1,4 +1,5 @@
 import { useEffect, useId, useState } from "react"
+import { ZONAS_TEXTO } from "../helpers/entregas"
 
 // Campo "Ciudad o municipio" con buscador sobre la lista DANE (combobox accesible)
 const Selectormunicipio = ({ municipio, onElegir, buscar, error, describedBy, inputRef, onBlur }) => {
@@ -14,24 +15,38 @@ const Selectormunicipio = ({ municipio, onElegir, buscar, error, describedBy, in
   }, [municipio])
 
   const opciones = buscar ? buscar(texto === municipio?.etiqueta ? '' : texto) : []
+  // Los que no tienen cobertura se ven en la lista (para que uno encuentre su municipio
+  // y entienda el porqué) pero no se pueden elegir, así que el teclado los salta.
+  const elegibles = opciones.filter(opcion => opcion.cubierto !== false)
+  const sinCobertura = opciones.length > 0 && elegibles.length === 0
+  // Nunca se resalta una opción que no se puede elegir: si el activo cayó en una sin
+  // cobertura, no hay resaltado y Enter no hace nada.
+  const resaltado = opciones[activo]?.cubierto === false ? -1 : activo
 
   const elegir = opcion => {
+    if (opcion.cubierto === false) return
     onElegir(opcion)
     setTexto(opcion.etiqueta)
     setAbierto(false)
   }
 
+  const moverA = paso => setActivo(indice => {
+    const posicion = elegibles.indexOf(opciones[indice])
+    const siguiente = Math.min(Math.max((posicion === -1 ? 0 : posicion) + paso, 0), elegibles.length - 1)
+    return opciones.indexOf(elegibles[siguiente])
+  })
+
   const alTeclear = e => {
     if (e.key === 'ArrowDown') {
       e.preventDefault()
       setAbierto(true)
-      setActivo(indice => Math.min(indice + 1, opciones.length - 1))
+      moverA(1)
     } else if (e.key === 'ArrowUp') {
       e.preventDefault()
-      setActivo(indice => Math.max(indice - 1, 0))
-    } else if (e.key === 'Enter' && abierto && opciones[activo]) {
+      moverA(-1)
+    } else if (e.key === 'Enter' && abierto && opciones[resaltado]) {
       e.preventDefault()
-      elegir(opciones[activo])
+      elegir(opciones[resaltado])
     } else if (e.key === 'Escape') {
       setAbierto(false)
     }
@@ -53,7 +68,7 @@ const Selectormunicipio = ({ municipio, onElegir, buscar, error, describedBy, in
         aria-expanded={abierto && opciones.length > 0}
         aria-controls={idLista}
         aria-autocomplete="list"
-        aria-activedescendant={abierto && opciones[activo] ? `${idLista}-${opciones[activo].codigo}` : undefined}
+        aria-activedescendant={abierto && opciones[resaltado] ? `${idLista}-${opciones[resaltado].codigo}` : undefined}
         aria-invalid={Boolean(error)}
         aria-describedby={describedBy}
         value={texto}
@@ -77,8 +92,9 @@ const Selectormunicipio = ({ municipio, onElegir, buscar, error, describedBy, in
               key={opcion.codigo}
               id={`${idLista}-${opcion.codigo}`}
               role="option"
-              aria-selected={indice === activo}
-              className={indice === activo ? 'activo' : ''}
+              aria-selected={indice === resaltado}
+              aria-disabled={opcion.cubierto === false || undefined}
+              className={`${indice === resaltado ? 'activo' : ''}${opcion.cubierto === false ? ' sin-cobertura' : ''}`.trim()}
               // mousedown en vez de click: se elige antes de que el input pierda el foco
               onMouseDown={e => {
                 e.preventDefault()
@@ -87,12 +103,19 @@ const Selectormunicipio = ({ municipio, onElegir, buscar, error, describedBy, in
             >
               <strong>{opcion.nombre}</strong>
               {opcion.codigo !== '11001' && <span>{opcion.departamento}</span>}
+              {opcion.cubierto === false && <em>Sin cobertura esta semana</em>}
             </li>
           ))}
         </ul>
       )}
       {abierto && buscar && texto.trim().length > 1 && opciones.length === 0 && (
         <p className="chk-combo-vacio">No encontramos ese municipio. Revisa cómo está escrito.</p>
+      )}
+      {abierto && sinCobertura && (
+        <p className="chk-combo-vacio">
+          Las transportadoras están congestionadas y ahí no llegaríamos a tiempo.
+          Esta semana solo entregamos en {ZONAS_TEXTO}.
+        </p>
       )}
     </div>
   )

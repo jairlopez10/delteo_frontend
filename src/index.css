@@ -5695,3 +5695,230 @@ body:has(.fam-barra) {
   .fam-papel { opacity: 0 }
   .fam-tapa { transform: translateY(-74px) rotate(-28deg); opacity: 0 }
 }
+
+/* ---------------------------------------------------------------- aviso de cobertura
+   Solo entregas en Bogotá, Chía, Cota y Soacha mientras las transportadoras estén
+   congestionadas. El interruptor está en helpers/entregas.js (COBERTURA_LIMITADA);
+   cuando se apague, estas reglas quedan sin uso pero no estorban. */
+
+.zon-fondo {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+    background: rgba(11, 27, 63, .58);
+    animation: zon-velo 180ms ease-out;
+}
+
+.zon-tarjeta {
+    position: relative;
+    width: 100%;
+    max-width: 360px;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    box-sizing: border-box;
+    padding: 22px 20px 20px;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: var(--sombra-sheet);
+    animation: zon-sube 200ms cubic-bezier(.2, .8, .3, 1);
+}
+
+.zon-cerrar {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--superficie);
+    color: var(--tinta-muted);
+    font-size: 17px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.zon-mapa {
+    position: relative;
+    height: 146px;
+    border-radius: 14px;
+    background: var(--niebla);
+    overflow: hidden;
+}
+
+.zon-mapa svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Los pines van en absoluto: el contenedor tiene que estar posicionado */
+.zon-pin {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: zon-pin 320ms ease-out both;
+}
+
+.zon-pin-1 { animation-delay: 140ms }
+.zon-pin-2 { animation-delay: 260ms }
+.zon-pin-3 { animation-delay: 380ms }
+.zon-pin-4 { animation-delay: 500ms }
+
+.zon-punto {
+    width: 13px;
+    height: 13px;
+    border: 3px solid #fff;
+    border-radius: 999px;
+    background: var(--azul);
+    box-shadow: 0 2px 6px rgba(11, 27, 63, .35);
+}
+
+.zon-punto-grande {
+    width: 17px;
+    height: 17px;
+}
+
+.zon-pin small {
+    margin-top: 4px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #fff;
+    color: var(--noche);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.zon-ruta {
+    stroke-dasharray: 300;
+    animation: zon-trazo 900ms ease-out 180ms both;
+}
+
+.zon-onda {
+    transform-origin: center;
+    animation: zon-onda 2.4s ease-out 700ms infinite;
+}
+
+.zon-titulo {
+    margin: 16px 0 0;
+    font-family: var(--fuente-display);
+    font-weight: 800;
+    font-size: 23px;
+    line-height: 1.14;
+    letter-spacing: -.02em;
+    color: var(--noche);
+    text-transform: none;
+    text-align: left;
+}
+
+.zon-texto {
+    margin: 10px 0 0;
+    max-width: 62ch;
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--tinta);
+}
+
+.zon-verde {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-top: 14px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: #E8F5EE;
+    color: var(--menta);
+}
+
+.zon-verde svg {
+    flex: 0 0 auto;
+    margin-top: 1px;
+}
+
+.zon-verde p {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.zon-boton {
+    margin-top: 16px;
+    width: 100%;
+}
+
+.zon-nota {
+    margin: 10px 0 0;
+    text-align: center;
+    font-size: 12px;
+    color: var(--tinta-muted);
+}
+
+/* Municipio que hoy no recibe pedidos: se ve en la lista, pero no se puede elegir */
+.chk-combo-lista li.sin-cobertura {
+    cursor: not-allowed;
+    opacity: .55;
+}
+
+.chk-combo-lista li.sin-cobertura em {
+    display: block;
+    margin-top: 2px;
+    color: var(--coral);
+    font-size: 12px;
+    font-style: normal;
+    font-weight: 600;
+}
+
+/* La nota del selector de ciudad de la ficha */
+.pdp-opciones-nota {
+    margin: 12px 0 0;
+    max-width: 62ch;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--tinta-muted);
+}
+
+@keyframes zon-velo {
+    from { opacity: 0 }
+    to { opacity: 1 }
+}
+
+@keyframes zon-sube {
+    from { opacity: 0; transform: translateY(18px) scale(.97) }
+    to { opacity: 1; transform: none }
+}
+
+@keyframes zon-pin {
+    from { opacity: 0; transform: translateY(-10px) scale(.6) }
+    to { opacity: 1; transform: none }
+}
+
+@keyframes zon-trazo {
+    from { stroke-dashoffset: 300 }
+    to { stroke-dashoffset: 0 }
+}
+
+@keyframes zon-onda {
+    from { transform: scale(.5); opacity: .55 }
+    70%, to { transform: scale(2.6); opacity: 0 }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .zon-fondo,
+    .zon-tarjeta,
+    .zon-pin,
+    .zon-ruta,
+    .zon-onda {
+        animation: none;
+    }
+
+    .zon-ruta { stroke-dashoffset: 0 }
+    .zon-onda { opacity: 0 }
+}

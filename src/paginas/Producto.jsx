@@ -16,6 +16,7 @@ import { datosMeta, itemDesdeProducto, track } from "../helpers/analytics"
 import useBlackfriday from "../hooks/useBlackfriday"
 import { campana, precioAntes, textoPorcentaje } from "../helpers/blackfriday"
 import { descuentoDelJuguete } from "../helpers/cupones"
+import { COBERTURA_LIMITADA, COBERTURA_TEXTO, configEntrega, formatearHora, ZONAS_TEXTO } from "../helpers/entregas"
 
 const envio = {
   pequeno: 10000,
@@ -164,7 +165,12 @@ const Paginaproducto = ({ tituloUrl, tipocliente }) => {
 
   const preguntas = [
     ...(contenido.faq || []),
-    { pregunta: '¿Cuándo llega?', respuesta: 'Lo enviamos gratis a toda Colombia con Inter Rapidísimo. Elige tu ciudad junto al precio para ver la fecha estimada de entrega.' },
+    {
+      pregunta: '¿Cuándo llega?',
+      respuesta: COBERTURA_LIMITADA
+        ? `Por congestión de las transportadoras, esta semana solo entregamos en ${ZONAS_TEXTO}. Si pides antes de las ${formatearHora(configEntrega.horaCorte)} te llega hoy mismo; después, el siguiente día hábil.`
+        : 'Lo enviamos gratis a toda Colombia con Inter Rapidísimo. Elige tu ciudad junto al precio para ver la fecha estimada de entrega.'
+    },
     { pregunta: '¿Cómo pago?', respuesta: 'Pagas en efectivo cuando lo recibes. Antes de despacharlo te escribimos por WhatsApp para confirmar tu pedido.' },
     { pregunta: '¿Qué pasa si llega con falla?', respuesta: 'Tiene garantía de 1 mes. Escríbenos por WhatsApp y te ayudamos con el cambio.' },
     edad && { pregunta: '¿Para qué edad es?', respuesta: `Lo recomendamos a partir de los ${edad} años.` }
@@ -370,7 +376,7 @@ const Paginaproducto = ({ tituloUrl, tipocliente }) => {
               <Icono nombre="efectivo" />
               <div>
                 <p className="pdp-fila-titulo">Pagas al recibir, en efectivo</p>
-                <p>Envío gratis a toda Colombia con Inter Rapidísimo</p>
+                <p>Envío gratis en {COBERTURA_TEXTO} con Inter Rapidísimo</p>
               </div>
             </div>
           </div>

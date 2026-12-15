@@ -2,15 +2,20 @@ import { useCallback, useState } from "react"
 import Bottomsheet from "./Bottomsheet"
 import Icono from "./Icono"
 import {
-  calcularEntrega, ciudadesEntrega, configEntrega, formatearFecha, formatearHora,
-  guardarCiudad, leerCiudadGuardada, otraCiudad
+  calcularEntrega, ciudadesOfrecidas, configEntrega, formatearFecha, formatearHora,
+  guardarCiudad, hayCobertura, leerCiudadGuardada, otraCiudad, ZONAS_TEXTO
 } from "../helpers/entregas"
 
 // Fila "Envío a [ciudad] · Llega [fecha]" del bloque de decisión
 // onElegir: se llama solo cuando la persona elige una ciudad (no al cargar la guardada)
 const Estimadorentrega = ({ onElegir }) => {
 
-  const [ciudad, setCiudad] = useState(leerCiudadGuardada)
+  // Una ciudad guardada antes de la restricción (un Medellín en localStorage) ya no
+  // sirve: mostrar su fecha sería prometer una entrega que el checkout va a rechazar.
+  const [ciudad, setCiudad] = useState(() => {
+    const guardada = leerCiudadGuardada()
+    return guardada && hayCobertura(guardada.codigo) ? guardada : null
+  })
   const [abierto, setAbierto] = useState(false)
   const cerrar = useCallback(() => setAbierto(false), [])
 
@@ -47,7 +52,7 @@ const Estimadorentrega = ({ onElegir }) => {
 
       <Bottomsheet abierto={abierto} onCerrar={cerrar} titulo="¿A qué ciudad lo enviamos?">
         <ul className="pdp-opciones">
-          {[...ciudadesEntrega, otraCiudad].map(opcion => (
+          {ciudadesOfrecidas.map(opcion => (
             <li key={opcion.nombre}>
               <button
                 type="button"
@@ -63,6 +68,11 @@ const Estimadorentrega = ({ onElegir }) => {
             </li>
           ))}
         </ul>
+        {!ciudadesOfrecidas.includes(otraCiudad) && (
+          <p className="pdp-opciones-nota">
+            Por congestión de las transportadoras, esta semana solo entregamos en {ZONAS_TEXTO}.
+          </p>
+        )}
       </Bottomsheet>
     </>
   )

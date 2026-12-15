@@ -1,4 +1,5 @@
 import { useEffect } from "react"
+import { COBERTURA_TEXTO } from "../helpers/entregas"
 import usePagina from "../hooks/usePagina"
 
 /*
@@ -54,7 +55,7 @@ const Nosotros = () => {
         <div className="nos-texto">
           <p>Somos dos ingenieros industriales de la Pontificia Universidad Javeriana. Delteo nació buscando regalos que de verdad sorprendieran a los niños de la familia.</p>
           <p>Probamos cada juguete antes de publicarlo. Si no nos sorprende a nosotros, no entra al catálogo.</p>
-          <p>Garantía de un mes en todo el catálogo y envío gratis a toda Colombia.</p>
+          <p>Garantía de un mes en todo el catálogo y envío gratis en {COBERTURA_TEXTO}.</p>
         </div>
 
         <div className="nos-redes">

@@ -28,9 +28,44 @@ const codigosSabana = new Set([
   '25754' // Soacha
 ])
 
+/*
+COBERTURA LIMITADA — diciembre de 2026.
+
+Las transportadoras están congestionadas por la temporada y fuera de la sabana no
+alcanzamos a entregar a tiempo, así que por ahora solo se reciben pedidos de
+Bogotá, Chía, Cota y Soacha.
+
+Para volver a vender a todo el país: pon COBERTURA_LIMITADA en false y listo.
+El resto del sitio (ficha, checkout y aviso) vuelve solo a como estaba, porque
+todos preguntan por `hayCobertura`.
+*/
+export const COBERTURA_LIMITADA = true
+
+// Las únicas zonas que reciben pedidos mientras dure la restricción (código DANE).
+// Las localidades de Bogotá (Usme, Ciudad Bolívar, San Cristóbal...) entran en '11001':
+// no son municipios y el selector no las ofrece aparte.
+export const codigosCobertura = new Set([
+  '11001', // Bogotá
+  '25175', // Chía
+  '25214', // Cota
+  '25754' // Soacha
+])
+
+export const hayCobertura = (codigo) => !COBERTURA_LIMITADA || codigosCobertura.has(codigo)
+
+// Para los textos de cara al cliente, en un solo sitio
+export const ZONAS_TEXTO = 'Bogotá, Chía, Cota y Soacha'
+
+// Rellena los "envío gratis a ___" del header, la ficha, la home y Nosotros, para que
+// ninguno siga prometiendo todo el país mientras dure la restricción.
+export const COBERTURA_TEXTO = COBERTURA_LIMITADA ? ZONAS_TEXTO : 'toda Colombia'
+
 // Ciudades que se ofrecen en el selector rápido de la ficha
 export const ciudadesEntrega = [
   { codigo: '11001', nombre: 'Bogotá', departamento: 'Cundinamarca', zona: 'bogota' },
+  { codigo: '25175', nombre: 'Chía', departamento: 'Cundinamarca', zona: 'bogota' },
+  { codigo: '25214', nombre: 'Cota', departamento: 'Cundinamarca', zona: 'bogota' },
+  { codigo: '25754', nombre: 'Soacha', departamento: 'Cundinamarca', zona: 'bogota' },
   { codigo: '05001', nombre: 'Medellín', departamento: 'Antioquia', zona: 'principal' },
   { codigo: '76001', nombre: 'Cali', departamento: 'Valle del Cauca', zona: 'principal' },
   { codigo: '08001', nombre: 'Barranquilla', departamento: 'Atlántico', zona: 'principal' },
@@ -49,6 +84,12 @@ export const ciudadesEntrega = [
 ]
 
 export const otraCiudad = { nombre: 'Otra ciudad o municipio', departamento: '', zona: 'nacional' }
+
+// Lo que ve la persona en la ficha: con la restricción puesta, solo las zonas con
+// cobertura; sin ella, las 19 ciudades de siempre más "otra ciudad".
+export const ciudadesOfrecidas = COBERTURA_LIMITADA
+  ? ciudadesEntrega.filter(ciudad => hayCobertura(ciudad.codigo))
+  : [...ciudadesEntrega, otraCiudad]
 
 // Zona de entrega de un municipio según su código DANE (DIVIPOLA).
 // Cundinamarca entero entra en 'principal' porque son los pueblos cercanos a Bogotá:
